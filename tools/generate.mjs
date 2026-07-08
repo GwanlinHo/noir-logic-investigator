@@ -182,11 +182,10 @@ function buildPool(rng, cfg, headers, sol) {
   // 依難度以優先順序組合（越前面越傾向被保留），各段內部洗牌。
   let ordered;
   if (cfg.grid_mode === 'full') {
+    // hard：把跨維度 link / neg / before 混在一起洗牌，讓最小集自然含多種型別；
+    // 錨定線索僅作為最後的補強來源，維持「跨維度推理為難度來源」。
     ordered = [
-      ...rng.shuffle(crossBefore),
-      ...rng.shuffle(crossLink),
-      ...rng.shuffle(beforePP),
-      ...rng.shuffle(crossNeg),
+      ...rng.shuffle([...crossBefore, ...crossLink, ...beforePP, ...crossNeg]),
       ...rng.shuffle(anchorLink),
       ...rng.shuffle(anchorNeg),
     ];
@@ -244,14 +243,27 @@ function buildHints(rng, cfg, headers, sol, finalConds) {
   const crossClue = pick(others) || pick(links.filter((c) => c !== startClue)) || startClue;
 
   // 幾乎明示一個 O：挑一個人與一個非 persons 類別，直接說近答案。
+  // 優先挑「未被錨定 link 線索直接給出」的格子，避免提示淪為線索的複述。
   const nonPerson = cfg.cats.filter((c) => c !== 'persons');
-  const revealCat = nonPerson[rng.rint(nonPerson.length)];
-  const revealP = rng.rint(cfg.N);
+  const givenByLink = new Set();
+  for (const c of anchorLinks) {
+    const person = c.a.cat === 'persons' ? c.a : c.b;
+    const attr = c.a.cat === 'persons' ? c.b : c.a;
+    givenByLink.add(`${person.val}|${attr.cat}`);
+  }
+  const candidates = [];
+  for (let p = 0; p < cfg.N; p++) {
+    for (const cat of nonPerson) {
+      if (!givenByLink.has(`${headers.persons[p]}|${cat}`)) candidates.push({ p, cat });
+    }
+  }
+  const chosenCell = candidates.length
+    ? candidates[rng.rint(candidates.length)]
+    : { p: rng.rint(cfg.N), cat: nonPerson[rng.rint(nonPerson.length)] };
+  const revealCat = chosenCell.cat;
+  const revealP = chosenCell.p;
   const revealVal = headers[revealCat][sol[revealCat][revealP]];
   const revealPerson = headers.persons[revealP];
-
-  const renderPick = (arr) => arr[rng.rint(arr.length)];
-  const theme = null; // 文字直接引用 cond 的既定文字（見下方傳入）
 
   const hints = [];
   hints.push(`偵探筆記其一：從最直接的一條口供切入——「${startClue.__text}」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。`);

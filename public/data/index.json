@@ -1,0 +1,28 @@
+{
+  "categories": [
+    {
+      "id": "easy",
+      "name": "初階：現場搜查官",
+      "dimension_description": "3 個類別、每類 3 個元素，錨定式雙子矩陣（人-地、人-物）",
+      "file_source": "easy.json"
+    },
+    {
+      "id": "medium",
+      "name": "中階：高階調查員",
+      "dimension_description": "4 個類別、每類 4 個元素，錨定式三子矩陣（人-時、人-地、人-物）",
+      "file_source": "medium.json"
+    },
+    {
+      "id": "hard",
+      "name": "大師：特聘神探",
+      "dimension_description": "4 個類別、每類 4 個元素，完整階梯六子矩陣（所有兩兩配對，含跨維度線索）",
+      "file_source": "hard.json"
+    }
+  ],
+  "tutorial": {
+    "id": "tutorial",
+    "name": "教學：偵探入門",
+    "dimension_description": "2 個類別、每類 3 個元素，單一矩陣互動引導",
+    "file_source": "tutorial.json"
+  }
+}

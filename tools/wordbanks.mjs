@@ -110,7 +110,7 @@ export const THEMES = [
       neg_anchor: [
         '至少有一件事很清楚：{person}並非{pred}的那個人。',
         '{person}矢口否認，而現場也還她清白——她絕不是{pred}的那位。',
-        '無論如何，{person}{pred}是說不通的，這條路可以劃掉。',
+        '無論如何，說{person}{pred}是講不通的，這條路可以劃掉。',
       ],
       neg_cross: [
         '{a}與{b}絕非同一人，兩人的行蹤兜不攏。',
@@ -152,7 +152,7 @@ export const THEMES = [
       neg_anchor: [
         '{person}有充分的不在場說明，她並非{pred}的那位。',
         '可以放心排除：{person}絕不是{pred}的人。',
-        '{person}{pred}與其他證詞相牴觸，這條假設不成立。',
+        '「{person}{pred}」這個說法與其他證詞相牴觸，不能成立。',
       ],
       neg_cross: [
         '{a}與{b}並非同一人，別把兩人混為一談。',
@@ -194,7 +194,7 @@ export const THEMES = [
       neg_anchor: [
         '{person}當晚另有去處，並非{pred}的那位。',
         '大可劃去這條線：{person}絕不是{pred}的人。',
-        '{person}{pred}與管家的證詞衝突，不能成立。',
+        '「{person}{pred}」與管家的證詞兜不攏，這條假設不成立。',
       ],
       neg_cross: [
         '{a}與{b}並非同一人，兩條線索各有其主。',
@@ -236,7 +236,7 @@ export const THEMES = [
       neg_anchor: [
         '{person}當時正在別處，並非{pred}的那位。',
         '可以安心排除：{person}絕不是{pred}的人。',
-        '{person}{pred}與提詞員的證詞不符，站不住腳。',
+        '「{person}{pred}」與提詞員的說法不符，站不住腳。',
       ],
       neg_cross: [
         '{a}與{b}並非同一人，兩人各自登場。',

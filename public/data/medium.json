@@ -1,0 +1,542 @@
+{
+  "difficulty": "medium",
+  "stages": [
+    {
+      "stage_id": 41,
+      "title": "古堡宅邸・第 41 號懸案（高階調查員）",
+      "difficulty": "medium",
+      "description": "祖傳的珍寶在守夜時消失於長廊盡頭。宅邸的每個房間都藏著祕密，唯有比對時間與各人手中之物才能水落石出。",
+      "clues": [
+        {
+          "text": "座鐘的記錄顯示，賀伯爵比翟女爵提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "賀伯爵"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "翟女爵"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "座鐘的記錄顯示，賀伯爵比白管家提前了3格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "賀伯爵"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "白管家"
+            },
+            "steps": 3
+          }
+        },
+        {
+          "text": "宅邸的訪客簿留了記錄，柯醫師身上帶著古董毒瓶。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "柯醫師"
+            },
+            "b": {
+              "cat": "items",
+              "val": "古董毒瓶"
+            }
+          }
+        },
+        {
+          "text": "宅邸的訪客簿留了記錄，翟女爵當時待在東廂臥室。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "翟女爵"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "東廂臥室"
+            }
+          }
+        },
+        {
+          "text": "燭光下的證詞清清楚楚：白管家身上帶著獵槍。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "白管家"
+            },
+            "b": {
+              "cat": "items",
+              "val": "獵槍"
+            }
+          }
+        },
+        {
+          "text": "宅邸的訪客簿留了記錄，賀伯爵身上帶著銀燭台。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "賀伯爵"
+            },
+            "b": {
+              "cat": "items",
+              "val": "銀燭台"
+            }
+          }
+        },
+        {
+          "text": "燭光下的證詞清清楚楚：柯醫師當時待在鐘樓。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "柯醫師"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "鐘樓"
+            }
+          }
+        },
+        {
+          "text": "燭光下的證詞清清楚楚：賀伯爵當時待在宴會長廳。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "賀伯爵"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "宴會長廳"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "白管家",
+            "賀伯爵",
+            "翟女爵",
+            "柯醫師"
+          ],
+          "times": [
+            "黃昏五時",
+            "晚餐八時",
+            "深夜十一時",
+            "凌晨兩時"
+          ],
+          "locations": [
+            "宴會長廳",
+            "東廂臥室",
+            "書房",
+            "鐘樓"
+          ],
+          "items": [
+            "銀燭台",
+            "獵槍",
+            "褪色情書",
+            "古董毒瓶"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IueZveeuoeWutiIsInRpbWVzIjoi5YeM5pmo5YWp5pmCIiwibG9jYXRpb25zIjoi5pu45oi/IiwiaXRlbXMiOiLnjbXmp40ifSx7InBlcnNvbnMiOiLos4DkvK/niLUiLCJ0aW1lcyI6Ium7g+aYj+S6lOaZgiIsImxvY2F0aW9ucyI6IuWutOacg+mVt+W7syIsIml0ZW1zIjoi6YqA54et5Y+wIn0seyJwZXJzb25zIjoi57+f5aWz54i1IiwidGltZXMiOiLmt7HlpJzljYHkuIDmmYIiLCJsb2NhdGlvbnMiOiLmnbHlu4Loh6XlrqQiLCJpdGVtcyI6IuikquiJsuaDheabuCJ9LHsicGVyc29ucyI6Iuafr+mGq+W4qyIsInRpbWVzIjoi5pma6aSQ5YWr5pmCIiwibG9jYXRpb25zIjoi6ZCY5qiTIiwiaXRlbXMiOiLlj6TokaPmr5Lnk7YifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「燭光下的證詞清清楚楚：白管家身上帶著獵槍。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「座鐘的記錄顯示，賀伯爵比翟女爵提前了2格。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——翟女爵的時段，八成就是深夜十一時。"
+      ],
+      "generator_seed": 42000167,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 8
+      }
+    },
+    {
+      "stage_id": 42,
+      "title": "午夜快車・第 42 號懸案（高階調查員）",
+      "difficulty": "medium",
+      "description": "汽笛長鳴的深夜，一樁竊案驚動了整列快車。乘客各執一詞，唯有交叉比對時間、車廂與隨身之物，才能揪出說謊的那一位。",
+      "clues": [
+        {
+          "text": "莫伯爵夫人比麥小姐整整早了2個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "在時刻表上，麥小姐的身影比包商人更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "翻遍旅客名冊後可以確定，包商人當時待在頭等臥舖。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            }
+          }
+        },
+        {
+          "text": "不必再懷疑，葛神父當時待在餐車，這一點證據確鑿。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "餐車"
+            }
+          }
+        },
+        {
+          "text": "列車長的證詞把莫伯爵夫人釘死了：案發時，{person}身上帶著皮質手套。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "items",
+              "val": "皮質手套"
+            }
+          }
+        },
+        {
+          "text": "翻遍旅客名冊後可以確定，麥小姐當時待在觀景車廂。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "觀景車廂"
+            }
+          }
+        },
+        {
+          "text": "列車長的證詞把麥小姐釘死了：案發時，{person}身上帶著旅行日記。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        },
+        {
+          "text": "翻遍旅客名冊後可以確定，葛神父身上帶著褪色車票。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色車票"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "麥小姐",
+            "葛神父",
+            "包商人",
+            "莫伯爵夫人"
+          ],
+          "times": [
+            "21:00",
+            "21:45",
+            "23:15",
+            "01:20"
+          ],
+          "locations": [
+            "餐車",
+            "觀景車廂",
+            "頭等臥舖",
+            "司機室"
+          ],
+          "items": [
+            "旅行日記",
+            "皮質手套",
+            "褪色車票",
+            "絲質圍巾"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6Ium6peWwj+WnkCIsInRpbWVzIjoiMjM6MTUiLCJsb2NhdGlvbnMiOiLop4Dmma/ou4rlu4IiLCJpdGVtcyI6IuaXheihjOaXpeiomCJ9LHsicGVyc29ucyI6IuiRm+elnueItiIsInRpbWVzIjoiMjE6NDUiLCJsb2NhdGlvbnMiOiLppJDou4oiLCJpdGVtcyI6IuikquiJsui7iuelqCJ9LHsicGVyc29ucyI6IuWMheWVhuS6uiIsInRpbWVzIjoiMDE6MjAiLCJsb2NhdGlvbnMiOiLpoK3nrYnoh6XoiJYiLCJpdGVtcyI6Iue1suizquWcjeW3viJ9LHsicGVyc29ucyI6IuiOq+S8r+eIteWkq+S6uiIsInRpbWVzIjoiMjE6MDAiLCJsb2NhdGlvbnMiOiLlj7jmqZ/lrqQiLCJpdGVtcyI6IuearuizquaJi+WllyJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「列車長的證詞把麥小姐釘死了：案發時，{person}身上帶著旅行日記。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「莫伯爵夫人比麥小姐整整早了2個時段現身。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——莫伯爵夫人的所在，八成就是司機室。"
+      ],
+      "generator_seed": 42000269,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 4,
+        "clueCount": 8
+      }
+    },
+    {
+      "stage_id": 43,
+      "title": "濱海郵輪・第 43 號懸案（高階調查員）",
+      "difficulty": "medium",
+      "description": "豪華郵輪駛離港口的第一夜，一場宴會後有人失蹤，甲板上只留下未竟的線索。船長把調查權交給了你。",
+      "clues": [
+        {
+          "text": "藍歌手比蘇畫家早了1個時段離席。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "藍歌手"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "郝船長回艙的時刻，早於蘇畫家。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "按航行日誌，聶記者比郝船長更早現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "聶記者"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——藍歌手當時待在圖書沙龍。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "藍歌手"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "圖書沙龍"
+            }
+          }
+        },
+        {
+          "text": "侍者的回憶很篤定：蘇畫家身上帶著褪色照片。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色照片"
+            }
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——藍歌手身上帶著密封信封。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "藍歌手"
+            },
+            "b": {
+              "cat": "items",
+              "val": "密封信封"
+            }
+          }
+        },
+        {
+          "text": "侍者的回憶很篤定：聶記者身上帶著象牙菸嘴。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "聶記者"
+            },
+            "b": {
+              "cat": "items",
+              "val": "象牙菸嘴"
+            }
+          }
+        },
+        {
+          "text": "侍者的回憶很篤定：聶記者當時待在船長室。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "聶記者"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "船長室"
+            }
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——蘇畫家當時待在鍋爐機艙。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "鍋爐機艙"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "藍歌手",
+            "郝船長",
+            "蘇畫家",
+            "聶記者"
+          ],
+          "times": [
+            "七時半",
+            "晚間九時",
+            "十時整",
+            "十一時半"
+          ],
+          "locations": [
+            "鍋爐機艙",
+            "上層甲板",
+            "圖書沙龍",
+            "船長室"
+          ],
+          "items": [
+            "密封信封",
+            "象牙菸嘴",
+            "航海羅盤",
+            "褪色照片"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IuiXjeatjOaJiyIsInRpbWVzIjoi5Y2B5pmC5pW0IiwibG9jYXRpb25zIjoi5ZyW5pu45rKZ6b6NIiwiaXRlbXMiOiLlr4blsIHkv6HlsIEifSx7InBlcnNvbnMiOiLpg53oiLnplbciLCJ0aW1lcyI6IuaZmumWk+S5neaZgiIsImxvY2F0aW9ucyI6IuS4iuWxpOeUsuadvyIsIml0ZW1zIjoi6Iiq5rW3576F55ukIn0seyJwZXJzb25zIjoi6JiH55Wr5a62IiwidGltZXMiOiLljYHkuIDmmYLljYoiLCJsb2NhdGlvbnMiOiLpjYvniJDmqZ/oiZkiLCJpdGVtcyI6IuikquiJsueFp+eJhyJ9LHsicGVyc29ucyI6IuiBtuiomOiAhSIsInRpbWVzIjoi5LiD5pmC5Y2KIiwibG9jYXRpb25zIjoi6Ii56ZW35a6kIiwiaXRlbXMiOiLosaHniZnoj7jlmLQifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「這一點毋庸置疑——藍歌手當時待在圖書沙龍。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「藍歌手比蘇畫家早了1個時段離席。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——蘇畫家的時段，八成就是十一時半。"
+      ],
+      "generator_seed": 42000371,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 4,
+        "clueCount": 9
+      }
+    }
+  ]
+}

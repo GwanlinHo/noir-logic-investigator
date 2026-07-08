@@ -59,3 +59,18 @@
 * 完成：依使用者提供的橋本環奈偵探扮相參考照改版角色：呢料（tweed）獵鹿帽與外套（SVG pattern 斜紋）、白襯衫加領結、呢料短褲、長筒綁帶靴、長直髮側束；短披肩保留並改為前開式呢料（露出領結）。四姿勢 + MascotMain.vue + favicon/PWA 圖示同步更新，build 通過。
 * Debug：dev-core (opus) 於 Sprint 2 中途因 API 內容過濾誤判終止（solver/generate/wordbanks 已完成、validate-stages 與題庫未產出），已以 SendMessage 從斷點復工。
 * 下一步：dev-core 完成後由主控審文案品質，接著 Sprint 3。
+
+---
+
+## 2026-07-08 Sprint 2 / dev-core (opus)
+
+* 完成：題庫工具鏈與初版題庫。中途曾因 API 錯誤中斷一次，續作時盤點 solver / generate / wordbanks 已完成且通過測試，接續補上 validate-stages 與題庫產出。
+  * `tools/solver.mjs`：約束傳播 + 回溯求解器。線索型別三種：link（同一人）、neg（非同一人）、before（有序類別 times 上早 k 格，k 可為 null 表任意早）。傳播規則：(1) 雙射行列互斥（某人只剩單值則他人排除該值；某值只剩單人則該人排除他值）；(2) link/neg 的錨定與交叉剪枝（交叉時取兩側可能擁有者交集/唯一者排除）；(3) before 的界限收縮（擁有者所有可能時間均不合法則剔除其擁有身分；擁有者唯一時收縮其時間列）。傳播到固定點後若未唯一，改以 MRV 回溯計數（數到 2 即停），完整指派再過一次全線索最終驗證。輸出 { solutions, solvedByPropagationOnly, propagationRounds }。全程決定性，無 Math.random。
+  * `tools/wordbanks.mjs`：四組繁中主題詞庫（午夜快車、濱海郵輪、古堡宅邸、歌劇院），各主題 persons/times/locations/items 各 6 詞、案件描述 2 條、link/neg/before（錨定與交叉、任意早與指定格數）模板各 2-3 條，偵探小說語氣。人物走「姓+身分」風格且各主題不重複。線索文字一律由 cond + 模板機械生成（renderClue），文字與邏輯不脫鉤。
+  * `tools/generate.mjs`：mulberry32 種子化 PRNG；流程為選主題與元素（times 取子集後保持原時序）-> 隨機解答 -> 候選線索池（easy 僅人物錨定 link/neg；medium 加人-人 before；hard 混洗跨維度 link/neg/before 置頂、錨定線索僅作補強）-> 貪婪組建 + 由後往前削減至最小充分集 -> solver 驗證 solutions==1 且難度規則（easy/medium 必須 propagation-only）-> 不合格自動換衍生種子重試（上限 500 次）。輸出完整 stage 欄位含 answers_b64、hints（起手線索 / 關鍵交叉 / 幾乎明示一個 O 三段式）、generator_seed、solver_report。同種子輸出經 diff 驗證完全一致。
+  * `tools/validate-stages.mjs`：npm install zod（僅此一件，zod 4.4.3，0 弱點）。zod schema（stage/file/index 三層、cond 用 discriminatedUnion）+ answers_b64 解碼與雙射檢查 + solver 重跑（唯一解、propOnly 難度規則、solver_report 一致、answers 與線索唯一解吻合）+ 文字非空與簡體字黑名單 + stage_id 全域唯一與難度區間。失敗結束碼 1，輸出逐檔統計表。
+  * 題庫：`public/data/` 下 index.json（三難度 category + tutorial 欄位）、tutorial.json（1 關手工設計 K=2 N=3、3 條線索）、easy.json（10 關，#11-20）、medium.json（3 關，#41-43）、hard.json（2 關，#71-72）。
+* 測試結果：validate-stages 全綠（16 關、0 錯誤、exit 0）；壞檔注入測試（單線索多解關）正確以 exit 1 擋下並回報 5 項錯誤；同種子重產出 byte-level 一致；solver 以手工小案例（唯一解 / 兩解 / before 鏈）抽驗正確。
+* Debug：validate-stages 初版簡體字黑名單誤收大量繁簡通用字（查、房、明、理、品等）導致 75 項誤報；根因是照語彙抄錄而非按「字形僅存於簡體」的原則篩選；重寫為嚴謹清單後全綠。此教訓：繁簡檢查必須以字形集合差異為準，不可用整句轉換對照。
+* 已知限制：(1) hard 目前 2 關中僅 1 關需假設法（propOnly=false），另 1 關傳播即可解，規格允許但難度體感可能偏易，Sprint 6 擴充時可加「必須 propOnly==false」的 hard 篩選開關；(2) before 傳播對「擁有者未唯一」情境僅做保守剪枝，邏輯正確（sound）但不完備，部分題目因此落入回溯而被 easy/medium 重試機制自然排除，不影響正確性；(3) 簡體字黑名單為抽樣清單，非窮舉，之後可換 OpenCC 字表；(4) hints 第三條直接明示一格答案，是否對 12 歲太快洩底待實測回饋；(5) 線索文字為模板機械生成，同型別重複感仍在，待主控（fable）潤飾層介入（潤飾後仍以 cond 為準過 CI）。
+* 下一步：Sprint 3 由 dev-scaffold/dev-ui 接資料層與 Pinia store；CI workflow 掛上 `node tools/validate-stages.mjs`；主控抽玩 3 關驗文字品質（DoD）；Sprint 6 擴充題庫至 20/20/15 關。
