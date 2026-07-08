@@ -77,6 +77,31 @@
 
 ---
 
+## 2026-07-08 Sprint 3 / dev-data (sonnet)
+
+* 完成：前端資料層與進度儲存，並補上最小可用的畫面導覽骨架。
+  * `src/stores/catalog.js`：題庫 Pinia store。`loadIndex()` 讀 `index.json`、`loadStages(difficulty)` 依 index 的 `file_source` 讀對應難度檔（讀出後只快取 `stages` 陣列，呼叫端不必再處理 `{ difficulty, stages }` 外層結構）、`getStage(stageId)` 於已載入難度中查找、另加 `ensureStage(stageId)` 供只有 stage_id、不知道難度的畫面（StageView）依序嘗試載入各難度直到找到。所有路徑一律用 `import.meta.env.BASE_URL` 拼接（`${BASE}data/xxx.json`），未寫死 `/data/`。載入失敗（HTTP 非 2xx 或 fetch 例外）寫入 `indexError` / `stagesError[difficulty]` 可讀錯誤訊息，不外拋到畫面外。另輸出 `decodeAnswers(stage)`：先 `atob` 轉位元組陣列，再用 `TextDecoder('utf-8')` 解碼，僅在驗證時呼叫；煙測腳本另做「直接 atob 當字串」的對照組，證實不經 TextDecoder 中文會變亂碼，兩者行為差異已用實際 `tutorial.json` 的 `answers_b64` 驗證過。
+  * `src/stores/progress.js`：Pinia setup store + localStorage 持久化，key `noir_progress_v1`。schema 依 6.2 節並依任務指示調整：`{ schema_version, partner_name, tutorial_done, unlocked: {easy,medium,hard}（各難度已解鎖關卡「序數」）, stage_states: { [stage_id]: {userMarks, elapsed, hints_used, wrong_submits, cleared} }, cards: [], streak: {last_clear_date, days} }`。載入時 `JSON.parse` 失敗或 `schema_version` 缺失／不符，一律視為壞檔：原文字串先備份到 `noir_progress_backup`，再回退預設值；讀寫皆包 try/catch，localStorage 不可用（隱私模式等）時安靜降級，不外洩例外。用 `watch(state, ..., {deep:true})` 監看整個進度物件，任何 mutation 後 debounce 300ms 才 `JSON.stringify` 寫回，避免每次點格子都寫硬碟。提供 `markStageCleared(stageId, difficulty, stats)`（寫入 cleared、依難度推進 `unlocked` 序數且只前進不後退、更新連續破案天數 streak）、`saveStageState(stageId, state)`（矩陣元件之後逐步存檔用）、`resetAll()`。
+  * `src/stores/ui.js`：hash 導覽 store（不裝 vue-router）。格式 `#/`、`#/select/easy`、`#/stage/12`。`initFromHash()` 於 App 掛載時呼叫一次解析目前 hash 並掛上 `hashchange` 監聽；`goHome()` / `goSelect(difficulty)` / `goStage(stageId)` 同時寫 `window.location.hash` 與同步呼叫內部套用函式（不完全依賴 hashchange 事件時序，避免 hash 未變時卡住）。
+  * `src/views/HomeView.vue`：Sprint 1 占位首頁內容搬移於此（標題、副標、MascotMain、開始調查按鈕），按鈕導向 `#/select/easy`；`tutorial_done` 為 false 時額外顯示「新手教學：偵探入門」入口，導向教學關（stage_id 全域唯一為 1）。
+  * `src/views/StageSelectView.vue`：noir 風格，三個難度分頁（easy/medium/hard，名稱取自 index.json 的 `categories[].name`）+ 該難度關卡卡片清單，顯示卷宗編號（stage_id）、已過關 `[O] 已結案`、鎖定狀態（`[ 未解鎖 ]`，只能玩到 `unlocked+1`，超出者按鈕 disabled 且點擊不動作）。
+  * `src/views/StageView.vue`：關卡佔位畫面，依 `ui.currentStageId` 呼叫 `catalog.ensureStage()`，顯示「案件卷宗載入中」→ 該關 title / description / clues 文字；找不到關卡時顯示 not-found 文案而非白畫面；矩陣元件留給 Sprint 4。
+  * `src/App.vue`：改為依 `ui.currentView` 切換 HomeView / StageSelectView / StageView，掛載時呼叫 `ui.initFromHash()`；未動 `MascotMain.vue`。
+* 設計決策：
+  * hash 導覽而非 vue-router：沿用計畫書 1.1 節理由（GitHub Pages 子路徑下 history 路由會 404），且省一個套件依賴。
+  * progress store 用 setup-style（`reactive` + `toRefs` + `watch`）而非 options-style：debounce 邏輯需要 `watch(..., {deep:true})`，setup 寫法較直觀；catalog 與 ui 仍用 options-style（單純 async actions／同步狀態機，不需要 watch）。
+  * 壞檔備援：只信任 `schema_version === 1`，不符一律視為壞檔並保留原文備份，理由同計畫書 6.2 節「不讓小孩的進度無聲消失」。
+  * `unlocked` 用「序數」而非 `stage_id`：因為各難度 `stage_id` 並非連續（easy 11-20、medium 41-43、hard 71-72），用陣列內順位（index+1）判斷鎖定狀態較穩定，不受題庫擴充時 stage_id 分配方式影響。
+* Build 結果：`npm run build` 通過（`vite build` 成功，PWA precache 15 entries / 223.83 KiB）；`npm run preview -- --port 4174` 後 `curl` 首頁與 `data/index.json`、`data/easy.json` 均 200；`npm run test`（vitest）既有 3 個檔案 35 個測試全數通過，無回歸（本次未新增 vitest 檔案，tests/unit/ 由另一測試代理負責）。另以系統 chromium + puppeteer-core（沿用 Sprint 1 驗證方式，`--no-sandbox` + `executablePath: /usr/bin/chromium-browser`）跑一支暫用煙測腳本（僅存於 scratchpad，未進 repo），涵蓋：首頁文案與新手教學入口、開始調查→難度選擇 hash 正確、分頁切換（easy/medium）、關卡卡片渲染與 stage_id 顯示、點卡片進關卡畫面且 title/description/clues 正確顯示、瀏覽器上一頁還原到難度選擇、不存在 stage_id 顯示 not-found 而非白畫面、重新整理後仍由 hash 還原到同一關卡、全程 console error/pageerror 為 0；另以 Node 直接執行 progress.js 壞檔備援邏輯與 catalog.js 的 `decodeAnswers` 邏輯（皆與正式程式碼演算法等價）驗證中文正確解碼與壞檔備份行為，全數通過。測試後已 `pkill -f "vite preview"` 並確認 port 4174 釋放，無殘留 chromium 程序。
+* 已知問題：
+  * `saveStageState` / `markStageCleared` 尚無畫面呼叫（矩陣元件未做），目前僅有 store 層邏輯與煙測驗證，缺乏「使用者實際點格子→存檔→重整仍在」的端到端流程，需等 Sprint 4 矩陣元件接上後再補一輪 E2E。
+  * `markStageCleared` 的 `unlocked` 遞增預設「循序破關」（`stageOrdinal ?? unlocked+1`），若之後開放跳關重玩非下一關會需要呼叫端明確傳入 `stageOrdinal`，目前無畫面會誤用，但介面上未強制。
+  * `StageSelectView` 的 `isCleared` 判斷依賴 `stage_states[stage_id].cleared`，`stage_id` 在 store 內用字串 key（`String(stageId)`）儲存，元件內用數字 `stage.stage_id` 讀 `progress.stage_states?.[String(stage.stage_id)]`，兩處字串轉換需保持一致，未來新增存取點時要留意型別。
+  * `ui.js` 的 `goSelect` / `goStage` 在 hash 值與目前相同時（例如已在 `#/stage/11` 又呼叫 `goStage(11)`）不會觸發瀏覽器 `hashchange`，但因為有同步呼叫 `_applyHash`，畫面狀態仍會被套用一次（等於 no-op），行為正確但屬於刻意繞過瀏覽器事件時序的設計，日後除錯導覽問題時需留意這點。
+* 下一步：Sprint 4 由對應代理接手動態子矩陣渲染（anchored/full 雙模式）、三態點擊、雙層標記推導（`userMarks`/`derivedMarks`）、hard 分頁佈局、教學關互動腳本與搭檔命名流程（寫入 `progress.partner_name`），並把 `StageView.vue` 目前的佔位卡片換成真正的矩陣與提交流程；建議屆時同步補一支涵蓋「作答→存檔→重整仍在→過關領卡」的 E2E。
+
+---
+
 ## 2026-07-08 Sprint 2 測試 / test-unit (sonnet)
 
 * 完成：依 GAME_PLAN_V2.md 第 3、4、7 章規格，為題庫工具鏈補上 Vitest 單元測試，新增於 `tests/unit/`（未動 `tools/`、`src/`、`public/` 任何產品碼）：
