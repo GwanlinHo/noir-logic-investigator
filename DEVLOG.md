@@ -244,3 +244,36 @@
   4. 卡片系統目前無「卡片已讀/未讀」或「新卡片」提示，結案檔案室按 `earned_at` 新到舊排序即代表最新獲得，未來若想強化蒐集慾可再加提示徽章。
   5. `issueCards()` 在卡池離線且從未快取成功時回傳空陣列（StageView 走簡易後備結案版面），此時玩家該次過關實際上完全沒有拿到任何卡片記錄（非「延後補發」），這與規格「全部資料存 localStorage，離線可發卡」的預期略有落差，但屬於「PWA 尚未完成首次安裝快取」的極端情況（cards.json 本身已在 precache 清單內，正常離線情境不會發生），本輪判斷風險可接受、未進一步處理。
 * 下一步：全部六個 Sprint 功能面已完成，建議下一輪由主控／測試代理收尾：test-unit 針對 `src/stores/cards.js`（避重複抽卡、里程碑只發一次、`_difficultyAllCleared` 邊界）與 `CaseCard.vue` 補測試；test-e2e 補「教學關到過關領卡」「收藏冊」「離線模式」等 7.1 節測試矩陣涵蓋但尚未自動化的項目；主控排 Lighthouse CI 與實機驗收、決定是否要補進度代碼匯出／匯入；確認全部通過後再交由使用者執行 `git add`／`commit`／`push`（本代理鐵律不可執行 git，未做任何提交）。
+
+---
+
+## 2026-07-08 最終驗收 / test-e2e (sonnet)
+
+* 任務範圍：依 GAME_PLAN_V2.md 第 7.1 節測試矩陣，執行上線前最終全套驗收。遵守鐵律：只新增 `tests/e2e/final-acceptance.mjs`，未修改任何 `src/`／`public/`／`tools/` 產品碼；全程只開一個 puppeteer-core 瀏覽器實例（headless:false、系統 `chromium-browser`、`--no-sandbox`、`DISPLAY=:0`），驗收結束已 `browser.close()`；`npm run preview` 以獨立行程群組（`detached:true`）啟動於 4177 埠，結束後整組 `SIGTERM`（未使用時再 `SIGKILL`），確認 port 4177 已釋放、無殘留 vite/chromium 程序，且未動到使用者桌面既有常駐 chromium（PID 105810，事後核對仍在、未受影響）。未執行任何 `git`／`npm install` 指令。
+* 驗收結果（22 項全數通過，逐項見下）：
+  1. 前置：`npm test`（55 例全綠）、`node tools/validate-stages.mjs`（56 關全綠）、`npm run build` 成功、`npm run preview` 起服成功；Service Worker 15 秒內 activated，precache 完成（`workbox-precache-v2` 共 14 筆）。[O]
+  2. 手機視口 390x844（`isMobile:true, hasTouch:true`）：
+     - a 首次啟動命名卡片出現，取名「小環」後 `partner_name` 存檔生效、首頁問候文案正確。[O]
+     - b 教學關七步驟（歡迎/讀口供/點格引導/解說自動推導/剩餘線索/填完矩陣/結案）逐步走完，每步文案與「繼續」按鈕的 disabled/enabled 狀態皆核對，結案後 `tutorial_done=true` 並返回首頁。[O]
+     - c easy #11：依 `decodeAnswers` 換算的正解，經手機分頁籤切換＋逐格點兩下（0→X→O）鋪成，全程僅用頁面點擊；提交後翻牌卡片出現，第一張為結案卡、第二張為里程碑卡「事務所開張」（`clears_1`），「下一份卷宗」正確切到 #12，`stage_states['11'].cleared` 與 `unlocked.easy` 正確寫入。[O]
+     - d easy #12：刻意把兩位嫌疑人的地點對調（仍是合法排列、與正解不符）提交，MascotPuzzled 困惑姿勢回饋正確出現、`wrong_submits=1`。[O]
+     - e 委託提示：門檻（180 秒或錯 1 次）達成後「委託第 1 條提示」解鎈，MascotPoint 對話框顯示正確提示文字、`hints_used=1`。[O]
+     - f 結案檔案室：結案卡 1/55、里程碑卡 1/9、毅力卡 0 張，分母皆為非同步載入後才穩定的正確值；點卡片可放大檢視並收起。[O]
+  3. 離線模式（核心驗收，`page.setOfflineMode(true)`）：
+     - a 重新整理後 App 正常載入（title／內容仍是遊戲本身，非瀏覽器離線頁）。[O]
+     - b 從未載入過的 medium／hard 難度：關卡清單（`第 41 號卷宗`／`第 71 號卷宗`）與 medium #41 關卡內容（線索、矩陣）離線皆正常顯示，證明題庫 precache 全量生效（非 v1 的「只快取造訪過的難度」）。[O]
+     - c 離線過關：medium #41 依正解鋪完提交，過關卡片離線正常發出（含結案卡內容）、`stage_states['41'].cleared` 與 `unlocked.medium` 正確寫入 localStorage。[O]
+     - d 恢復連線。[O]
+  4. 桌機視口 1280x800：首頁、hard #71（六子矩陣完整階梯，`人x時／人x地／人x物／時x地／時x物／地x物` 六格正確排成階梯狀）、結案檔案室網格（`lg:grid-cols-4`）各截圖一張，存於 scratchpad `e2e-final/`。[O]
+  5. 桌面實測（headful，`DISPLAY=:0`）：首頁主角 SVG 間隔 3.5 秒兩張截圖，手刻極簡 PNG 解碼器（Pi 上無 pngjs/sharp 等套件、不可 npm install，故自製僅供本檔使用）算得像素差異比例 7.115%，確認眨眼／放大鏡晃動動畫確實在跑，截圖存檔。[O]
+  6. 全程 console error／pageerror／requestfailed：0 筆（`favicon`、以及測試腳本快速連續 `reload()` 導致瀏覽器中止上一次導覽 in-flight 的 `manifest.webmanifest` 請求兩者列入已知排除樣式；離線期間的預期失敗另以 `offlineWindow` 旗標排除，本輪離線期間實際排除 0 筆，因 Service Worker 皆從快取伺服、未真的打到網路）。[O]
+  7. 效能抽測（Pi 上僅供參考，未設硬門檻）：首頁 `domContentLoaded`（冷快取）207ms、`goto()`~`load` 事件實測 429ms；easy #11 首次進入關卡（冷快取，含子矩陣渲染）14ms。數值皆屬輕量，SPA + 題庫皆為本機靜態檔案，Pi 上無明顯效能疑慮。
+* 除錯記錄（測試腳本本身的三個瑕疵，非產品缺陷，已修正）：
+  1. 教學關 3 條線索僅第 1 條是 `link`、其餘 2 條是 `neg`（需排除法才能推出），原腳本用「線索陣列中 op==='link' 的其餘筆」推算剩下兩格答案，篩到空陣列，導致矩陣填不滿、「繼續」按鈕卡在 disabled；改為直接用 `decodeAnswers` 對應的正解陣列取得剩下兩格，問題消除。
+  2. **最關鍵的一個**：`findVisibleButtonByText` 原本在多個「文字相同、`offsetParent!==null` 皆成立」的可見按鈕中取 DOM 順序的第一個。本專案的彈窗（結案卡片流程、困惑回饋、提示對話框等）皆以 `v-if` 疊加在畫面主體「之後」、且不會把主體隱藏（只是視覺上蓋住），所以彈窗開著時「返回事務所」同時有「一直存在的頂部導覽按鈕」與「彈窗內按鈕」兩個候選；取第一個會抓到「被彈窗蓋住、座標點下去其實點在彈窗背景上、不會有任何效果」的頂部導覽按鈕（Puppeteer 的 `click()` 是依座標派發事件，不做像 Playwright 那樣的可見性/遮擋檢查）。這個瑕疵曾同時造成兩個誤判：(a) 教學關最終步驟一直抓到頂部導覽的「跳過」按鈕、`finish()`／`markStageCleared` 從未真的被呼叫，`tutorial_done` 永遠是 `false`；(b) 離線過關（medium #41）後想返回事務所卻點擊無效，後續切到桌機視口重新整理時仍停在 `#/stage/41`，導致「找不到『開始調查』按鈕」的連鎖失敗。改為取 DOM 順序「最後一個」可見符合按鈕（本專案彈窗一律晚於主體渲染，故最後一個即畫面上實際疊在最上層、真正可點到的那個）後，兩處全部修正，且此改動具通用性，往後任何「彈窗按鈕與底層同文字按鈕並存」的情境皆可正確處理。
+  3. `progress` 寫入 localStorage 有 300ms debounce（見 `src/stores/progress.js` `SAVE_DEBOUNCE_MS`），提交錯誤/委託提示/結案後立刻讀 `localStorage` 偶爾會搶在寫入前；改為輪詢等待（`waitForProgress`，逾時 3～4 秒）取代固定 `sleep`，不再依賴猜測的等待時間。
+* 發現的產品缺陷（1 項，僅此 1 項，已記錄、未修復——依鐵律測試代理不改產品碼）：
+  - **CaseCard.vue 卡面文字重疊**：結案檔案室（及過關結案畫面）中，當卡片的鼓勵語（`quoteText`）換行到第 2 行、且該卡有統計列（`showStatsAndTeaser` 為真，即結案卡／毅力卡）時，鼓勵語第 2 行文字會與下方「用時 xx:xx　提示 x 次」統計列重疊覆蓋、彼此穿插難以閱讀（里程碑卡不顯示統計列，不受影響）。以獨立最小重現腳本（`deviceScaleFactor:2` 放大截圖，見 scratchpad `e2e-final/defect-casecard-text-overlap.png`）確認並非截圖縮放造成的視覺假象，為真實版面錯位。推測成因：`src/components/CaseCard.vue` 該段 `<p class="... flex-1 overflow-y-auto ... line-clamp-5">{{ quoteText }}</p>` 身處 `flex flex-col` 容器內，`-webkit-line-clamp` 搭配 `flex-1`（`flex:1 1 0%`）在本機 Chromium 126.0.6478.164 下計算內容高度時未正確保留版面空間，使該段落實際佔用高度超出 flexbox 配置給它的槽位，蓋到下一個 flex 子元素（統計列）。建議 dev-ui 複驗，可能解法方向：quote 段落改用固定高度 + `overflow:hidden`（不靠 `flex-1` 動態撐開），或量測不同長度鼓勵語文案的斷行行為後調整 `line-clamp` 行數與卡面版面留白。此缺陷不影響任何遊戲邏輯或資料正確性，純視覺呈現問題。
+* 截圖清單（皆存於 scratchpad，未進 repo，路徑前綴 `/tmp/claude-1000/-home-pi-WorkDir/bdc864d7-c992-416e-a581-b8b3841876d4/scratchpad/e2e-final/`）：`desktop-home.png`（桌機首頁）、`desktop-hard71.png`（桌機 hard #71 六子矩陣階梯）、`desktop-collection.png`（桌機檔案室網格，亦可見上述文字重疊缺陷的原始未放大版本）、`mascot-animation.png`（主角動畫 diff 用截圖）、`defect-casecard-text-overlap.png`（缺陷重現放大截圖）。
+* 建議：**GO（建議放行部署）**。第 7.1 節測試矩陣列出的 E2E 範圍（教學關到過關領卡完整流程、錯誤提交回饋、提示解鎖、離線模式含「載入一次後重整仍可玩、進度保留」、收藏冊、手機 390x844／桌機 1280 寬雙視口）全數以自動化腳本覆蓋且通過，核心離線可玩性（本案最高風險項）驗證扎實：從未造訪過的難度離線一樣能看清單、進關卡、過關、發卡、寫進度，證明 v2 移除 runtimeCaching、全題庫 precache 的策略確實奏效。發現的唯一缺陷（結案卡文字重疊）是視覺瑕疵、不影響任何遊戲邏輯或存檔正確性、且發生條件明確（鼓勵語恰好斷成 2 行時），不構成阻擋部署的理由，但建議部署前後由 dev-ui 快速補一版修掉，避免女兒實測時卡面看起來「壞掉」影響蒐集卡片的樂趣。Lighthouse PWA 稽核與 iOS/Android 實機驗收（7.1 節列的另兩項）本輪仍非本次任務範圍，維持 Sprint 6 紀錄中「待部署後另行安排」的狀態，不影響本次 GO 建議。
+* 下一步：建議 dev-ui 針對 `CaseCard.vue` 文字重疊修一版、test-e2e 或 test-unit 複驗；主控視情況安排 Lighthouse CI 與 iOS Safari／Android Chrome 實機驗收；全部確認後才交由使用者執行 `git add`／`commit`／`push`（本代理鐵律不可執行 git，未做任何提交，`tests/e2e/final-acceptance.mjs` 為新增的未追蹤檔案，留給使用者或下一位代理決定是否納入版本控制）。
