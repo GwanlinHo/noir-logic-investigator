@@ -74,3 +74,19 @@
 * Debug：validate-stages 初版簡體字黑名單誤收大量繁簡通用字（查、房、明、理、品等）導致 75 項誤報；根因是照語彙抄錄而非按「字形僅存於簡體」的原則篩選；重寫為嚴謹清單後全綠。此教訓：繁簡檢查必須以字形集合差異為準，不可用整句轉換對照。
 * 已知限制：(1) hard 目前 2 關中僅 1 關需假設法（propOnly=false），另 1 關傳播即可解，規格允許但難度體感可能偏易，Sprint 6 擴充時可加「必須 propOnly==false」的 hard 篩選開關；(2) before 傳播對「擁有者未唯一」情境僅做保守剪枝，邏輯正確（sound）但不完備，部分題目因此落入回溯而被 easy/medium 重試機制自然排除，不影響正確性；(3) 簡體字黑名單為抽樣清單，非窮舉，之後可換 OpenCC 字表；(4) hints 第三條直接明示一格答案，是否對 12 歲太快洩底待實測回饋；(5) 線索文字為模板機械生成，同型別重複感仍在，待主控（fable）潤飾層介入（潤飾後仍以 cond 為準過 CI）。
 * 下一步：Sprint 3 由 dev-scaffold/dev-ui 接資料層與 Pinia store；CI workflow 掛上 `node tools/validate-stages.mjs`；主控抽玩 3 關驗文字品質（DoD）；Sprint 6 擴充題庫至 20/20/15 關。
+
+---
+
+## 2026-07-08 Sprint 2 測試 / test-unit (sonnet)
+
+* 完成：依 GAME_PLAN_V2.md 第 3、4、7 章規格，為題庫工具鏈補上 Vitest 單元測試，新增於 `tests/unit/`（未動 `tools/`、`src/`、`public/` 任何產品碼）：
+  * `tests/unit/solver.test.mjs`（12 例）：K=3 N=3 手工唯一解案例（link 錨定，並以「釘入正確答案仍一致、釘入錯誤答案變矛盾」的手法間接驗證答案正確性，因 `solve()` 本身不回傳完整指派）；線索不足的多解案例（`solutions >= 2`，含完全無線索的極端案例）；矛盾線索的無解案例（同人被 link 釘兩值、link 與 neg 直接互斥）；含 before 線索的排序推理（任意早於鏈、指定間隔 steps、順序環矛盾）；`solvedByPropagationOnly` 旗標的傳播可解案例（純錨定 link）與需回溯案例（後者取自已通過 `validate-stages` 驗證的真實題庫 `public/data/hard.json` #71 固定線索組合，因手動構造「保證卡住傳播規則但仍唯一解」的案例風險高——solver 的雙射行列互斥＋link/neg 錨定交叉＋before 界限收縮已相當完整，容易被意外解開——故改用已知真實需要假設法的關卡線索組合，仍為可重現的具體案例）。
+  * `tests/unit/generate.test.mjs`（18 例）：同種子兩次 `generateBatch()` 呼叫輸出經 `toEqual` 完全一致（決定性），並反向驗證不同種子輸出有差異（避免測試退化）；`answers_b64` 解碼後為合法雙射（persons 為 headers.persons 排列、各非 persons 類別值不重複且落在 headers 內）；clues 數量落在 `[2, K*N*(N-1)]` 寬鬆範圍；`grid_mode`／K／N 與難度對應（easy anchored K=3 N=3、medium anchored K=4 N=4、hard full K=4 N=4，對 easy/medium/hard 各以 `describe.each` 覆蓋）；每關 clues 重跑 solver 皆 `solutions==1` 且與生成時存入的 `solver_report` 一致；easy／medium 各自額外抽 3 關驗證 `solvedByPropagationOnly==true`；stage_id 依難度 baseId 遞增且無重複。
+  * `tests/unit/data.test.mjs`（5 例）：因 `tools/validate-stages.mjs` 被 import 時會立即執行 `main()` 且失敗時呼叫 `process.exit(1)`（無 `import.meta.url` 保護），故不直接 import，改以 `execFileSync` 子程序執行、檢查 exit code 與輸出文字，驗證全題庫 schema＋solver 重跑＋難度規則全部通過；獨立在 JS 內交叉驗證 `index.json` 的 `file_source` 引用皆存在、`categories` 涵蓋 easy/medium/hard；全題庫 `stage_id` 跨檔案唯一性直接掃描確認；線索文字簡體字抽驗（獨立小型黑名單，與 `validate-stages.mjs` 的完整清單同精神但分開維護，作交叉驗證用）。
+* 測試結果：`npm test`（`vitest run`）3 個測試檔、35 例，全數通過（Duration 約 2.3 秒）。
+* 發現的缺陷：無。solver / generate / validate-stages / 現有題庫（tutorial/easy/medium/hard/index）皆行為正確，未發現邏輯錯誤或資料缺陷。
+* 對工具鏈介面的觀察（供後續開發參考，非缺陷）：
+  1. `solve(setup, conds)` 只回傳 `{ solutions, solvedByPropagationOnly, propagationRounds }`，不回傳完整指派（assign），若前端或其他工具需要「求解後的答案」需另外用「釘答案再解一次驗證一致」的間接手法（`validate-stages.mjs` 本身也是這樣做的），測試沿用相同手法。
+  2. `tools/validate-stages.mjs` 檔尾無 `if (import.meta.url === ...)` 保護、結尾直接呼叫 `main()`，此檔只能當 CLI 腳本執行、不能被安全地 import 成模組（import 時會立即跑驗證並可能 `process.exit`）；若未來想把 zod schema 或簡體字黑名單抽出重用（例如給前端或其他測試共用），建議拆成「純函式/schema 匯出」與「CLI 進入點」兩部分。
+  3. `generateBatch()` 對外沒有暴露「單次呼叫最多重試 500 次」的可觀察介面，測試用小 `count`（2~4 關）加小規模 `describe.each` 保持整體套件在數秒內跑完；未觀察到任何一關需要接近重試上限。
+* 下一步建議：CI workflow（`.github/workflows/`）掛上 `npm test` 與 `node tools/validate-stages.mjs` 兩步（GAME_PLAN_V2.md 7.2 節的 `lint -> vitest -> validate-stages -> playwright -> vite build -> deploy-pages`）；若後續 dev-core 擴充題庫或新增跨維度線索型別，建議同步在 `solver.test.mjs` 補對應的手工案例；`tests/unit/data.test.mjs` 的簡體字抽驗清單若要擴充涵蓋率，建議直接匯出 `validate-stages.mjs` 內的 `SIMPLIFIED_CHARS`（需先做上述第 2 點的模組拆分）以避免兩份清單漂移不一致。
