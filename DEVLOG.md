@@ -187,3 +187,27 @@
   ```
   Sprint 6 卡片 store 可改為直接呼叫或加一個此事件的 listener 發卡（結案卡必得、wasStruggle 追加毅力卡、里程碑依 stageOrdinal/難度全破判定），`handleSolved()` 內已留 TODO 標記介接位置，屆時不需改動 StageView 的提交流程。本關統計（用時、提示、錯誤次數）也已同步寫入 `progress.stage_states[stageId]`，卡面統計可由此讀取。
 * 下一步：Sprint 6 接發卡引擎、翻牌動效、結案檔案室與卡池文案，並把過關畫面升級為正式結案卡；建議同步補「答錯->困惑回饋->答對->發卡」的 E2E。test-unit 代理可針對 `src/logic/validator.js` 補單元測試（五步驟各分支、before 線索的 steps 判定、full 模式 inconsistent 案例、relatedClueIndex 點名），validator 的 `_internals` 已匯出各純函式便於個別驗證。
+
+---
+
+## 2026-07-08 Sprint 5 測試 / test-unit (sonnet)
+
+* 任務範圍：依 GAME_PLAN_V2.md 第 2.2、3.3 節，為 `src/composables/useMatrix.js` 與 `src/logic/validator.js` 補純函式單元測試。遵守鐵律：只新增 `tests/unit/` 測試檔，未修改任何 `src/`／`tools/`／`public/` 產品碼，未執行 git／npm install。
+* 新增檔案：
+  * `tests/unit/matrix.test.mjs`（13 例）：
+    - `buildSubgrids` anchored（K=3）：確認產生 K-1=2 個子矩陣、皆以 persons 為 catA、rowBand 固定 0、colIndex 依序遞增、headersA/headersB 正確取自 matrix_setup。
+    - `buildSubgrids` full（K=4）：確認產生 K*(K-1)/2=6 個子矩陣、`key` 順序、階梯排列 `rowBand=i、colIndex=j-1`（(i,j) 依序為 (0,1)(0,2)(0,3)(1,2)(1,3)(2,3)）。
+    - `useMatrix().cycle`：單一格 0->1(X)->2(O)->0 循環，`userMarks`/`displayValue` 皆核對。
+    - 雙層標記模型迴歸案例（`useMatrix()` 整合測試，非純函式但只用 Vue reactive API、以 `options.progress:{}`／`autoSave:false` 注入假物件、不需元件實例）：點 O 後同行同列自動推導為 X；取消該 O 後 derivedMarks 整組重算清空；兩個 O（甲-X、乙-Y）交錯後取消其一，驗證另一個 O 的推導保留、只依賴被取消 O 的推導消失（核心迴歸案例）；玩家手動標的 X 於同行出現新 O 後不被誤判為系統推導（`isDerived===false`），且取消該 O 後手動 X 原封不動保留。
+    - `computeDerivedMarks` 純函式直測（不經組合式函式）：空 userMarks 回空物件；單一 O 推導出 2*(N-1) 格；已是 O 的格子不會出現在 derived 內。
+  * `tests/unit/validator.test.mjs`（7 例，皆用 `public/data/easy.json` #11 與 `hard.json` #71 真實關卡，透過 `decodeAnswers` 動態鋪出正解，不硬編中文字串座標）：
+    - easy #11（anchored）：正解->solved；少一 O->incomplete 且 `missing===1`；多一 O（未移除任何格，僅新增）->incomplete 且 `missing===-1`（實測確認：完整性檢查以總數為準、優先於子矩陣內合法性檢查，故「多一 O」恆定落在 incomplete 分支、不會是 invalid_grid，這點已依實際行為寫死並附註說明）；同一行兩個 O（總數不變，僅搬動一格）->invalid_grid 且 `grids` 含正確子矩陣 key；完整但錯誤的雙射（整列互換兩位嫌疑人的全部指派）->wrong 且 `relatedClueIndex` 為 `[0, clues.length)` 內的合法索引。
+    - hard #71（full，K=4，6 個子矩陣）：正解->solved（跨矩陣一致性亦通過）；對某個「兩個都非錨定類別」子矩陣（如 times x locations）套用「headersB 陣列位移一格」的無不動點錯位排列（仍是合法雙射，子矩陣內合法性不受影響）->inconsistent，不指出格子。
+* 測試結果：
+  - `npx vitest run tests/unit/matrix.test.mjs tests/unit/validator.test.mjs`：2 檔、20 例，全綠。
+  - `npm test`（完整套件，含既有 `data.test.mjs`／`generate.test.mjs`／`solver.test.mjs`）：5 檔、55 例，全綠、無回歸。
+* 缺陷：本輪未發現產品碼缺陷。`validateStage` 對「多一 O」統一走 incomplete（優先於 invalid_grid）的行為與 GAME_PLAN_V2.md 3.3 節文字描述一致（完整性檢查為第 1 步），純屬設計如此、非 bug。
+* 過程中一次自我修正（測試撰寫瑕疵，非產品缺陷）：`matrix.test.mjs` 草稿裡有一則中文註解誤用簡體字（「与」「应该」「绝」「内」），依全域規範（一律繁體中文）於送測前自行抓出並改為繁體，未影響測試邏輯本身。
+* 建議：
+  1. `validateStage` 目前對「incomplete」不區分「過多」與「過少」的文案語意（皆是 missing 正負號），StageView 端若要更精準地提示「你點太多了」而非泛用「推論尚未完成」，可考慮讓 UI 依 `missing<0` 另外分支措辭（非本輪修改範圍，僅供 dev-core／dev-ui 參考）。
+  2. `useMatrix.js` 的 `isSubgridComplete`（教學關完成判定用）與 `parseCellKey`（目前似無呼叫端使用）本輪未列入測試範圍，若後續有教學關關卡邏輯異動，建議一併補測。
