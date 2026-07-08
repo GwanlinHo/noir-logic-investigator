@@ -143,3 +143,47 @@
   4. LogicGrid 表頭文字採「縮小字級＋允許換行」而非旋轉直式文字（規格「可旋轉或縮字級，手機可讀優先」二選一），5 字類別名（如「後台化妝間」）在 48px 欄寬下會換成兩行，實測（見上方截圖）仍可讀，但字數更長的類別名未來若出現需留意是否需要進一步壓縮或改回旋轉方案。
   5. hints（提示系統）、答案比對、卡片系統、streak 等皆非本 Sprint 範圍，維持 Sprint 3 既有介面不動。
 * 下一步：Sprint 5 由對應代理接手驗證引擎（完整性/子矩陣合法性/跨矩陣一致性/答案比對）與兩級錯誤回饋（MascotPuzzled 姿勢、搭檔口吻文案）、提示分段解鎖（計時＋錯誤次數雙條件），並把 StageView 的「提交推論」從目前的 toast 佔位換成真正呼叫驗證引擎；建議屆時同步補一支涵蓋「答錯→歪頭困惑回饋→答對→過關」的 E2E。test-unit 代理可針對 `useMatrix.js` 的純函式（`buildSubgrids`/`computeDerivedMarks`/`isSubgridComplete`/`cellKey`）補單元測試，尤其是 full 模式階梯排列的 `rowBand`/`colIndex` 計算與雙層標記交錯取消案例。
+
+
+---
+
+## 2026-07-08 Sprint 5 / dev-core (opus)
+
+* 完成：前端驗證引擎、兩級錯誤回饋與提示分段解鎖，並把 StageView 的「提交推論」由 Sprint 4 的 toast 佔位換成真正呼叫驗證引擎的完整流程。新增／修改檔案：
+  * `src/logic/validator.js`（新增）：純函式驗證引擎，無 Vue 反應式依賴，只借用 useMatrix.js 內標示「不依賴 Vue/Pinia」的純函式（`buildSubgrids`/`cellKey`）與 catalog.js 的 `decodeAnswers`（取得正解一律經此、不自行 atob，中文才不會亂碼）。主入口 `validateStage(stage, getValue)`，`getValue(key)` 回傳顯示值（0 空白 / 1 排除X / 2 確認O，即 userMarks 優先否則 derivedMarks），StageView 直接傳 `matrix.displayValue`。依 3.3 節五步驟依序判定，回傳結構化結果：
+    - a 完整性：O 總數應為「子矩陣數 x N」；不符回 `{ status:'incomplete', missing }`（missing=應有-實有，可為負代表過多）。
+    - b 子矩陣內合法性：每行每列恰一 O；違反回 `{ status:'invalid_grid', grids:[子矩陣key...] }`。
+    - c 跨矩陣一致性（僅 `grid_mode==='full'`）：以錨定（persons）鏈建每列完整指派，檢查「兩個都非錨定」子矩陣的傳遞閉包；矛盾回 `{ status:'inconsistent' }`（不指出格子）。
+    - d 答案比對：與 `decodeAnswers(stage)` 正規化（trim）比對，全對回 `{ status:'solved' }`；否則回 `{ status:'wrong', relatedClueIndex }`。`relatedClueIndex` 為「與玩家目前指派矛盾的第一條線索」的 0-based 索引（UI 顯示時 +1），link/neg/before 三種結構化條件皆可評估（before 以 headers.times 排列順序判先後與 steps 間隔）；找不到回 null。
+    - 另匯出 `_internals` 供單元測試單獨取用各步驟純函式。
+  * `src/views/StageView.vue`（改寫提交/回饋/提示區）：
+    - 提交推論呼叫 `validateStage`：incomplete -> 中性 toast「推論尚未完成，還缺 N 個確認」（過多時給對應中性語）；invalid_grid/inconsistent -> MascotPuzzled 對話框 + 4 句偵探風「內部矛盾」文案輪替；wrong -> `wrong_submits+1` 並寫回 progress、MascotPuzzled + 3 句「自洽但不符」文案輪替，第 3 次錯誤起附加「請特別重讀線索 X」（X=relatedClueIndex+1）；solved -> `progress.markStageCleared(stage_id, difficulty, {elapsed, hints_used, wrong_submits, stageOrdinal})`（stageOrdinal 由 catalog.stagesByDifficulty 內索引推得，確保只前進不後退）並顯示 MascotCheer 結案畫面（「結案！」+ 下一份卷宗/返回卷宗架/返回事務所）。錯誤回饋皆不幼稚化、不指出具體哪格；玩家一動矩陣即清掉舊的錯誤對話。
+    - 提示系統：新增「委託提示」按鈕，門檻 `[{sec:180,wrong:1},{sec:360,wrong:2},{sec:600,wrong:3}]`，下一條提示於「滿秒數 OR 達錯誤次數」任一成立即解鎖（該關提示不足 3 條時，索引超出即顯示「提示已全數委託」，天然對應調整）；未解鎖時按鈕 disabled 並顯示「再等 mm:ss，或再一次推論失誤，即可委託提示」；開提示時 `hints_used+1` 寫回 progress，提示以 MascotPoint 對話框 + 已委託提示清單呈現。
+    - 過關事件介接點（Sprint 6 卡片系統）：`handleSolved()` 內以 TODO 標記發卡介接點，並先 `window.dispatchEvent(new CustomEvent('noir:stage-cleared', { detail }))` 留好鉤子；detail 形狀見下方「給 Sprint 6」。
+  * 只 import 既有 `MascotPuzzled` / `MascotPoint` / `MascotCheer`，未修改任何 Mascot*.vue；未動 tools/、tests/。
+* 驗證引擎 API 形狀：`validateStage(stage, getValue) -> { status, ... }`，status ∈ `incomplete|invalid_grid|inconsistent|solved|wrong`，附帶欄位分別為 `missing` / `grids` / （無） / （無） / `relatedClueIndex`。
+* 測試結果：
+  * `npm run build` 通過（PWA precache 16 entries / 289.49 KiB）。
+  * `npm test`（vitest）既有 3 檔 35 例全綠、無回歸（本 Sprint 未新增 vitest 檔，validator 單元測試歸 test-unit 代理）。
+  * 另以獨立 node 腳本（scratchpad，未進 repo）拿真實題庫（tutorial/easy/medium/hard 各首關）交叉驗證五步驟：正解->solved、移除一個 O->incomplete missing 1、交換兩位嫌疑人整列->wrong（附 relatedClueIndex）、於 full 模式非錨定子矩陣對調 O 位置->inconsistent，皆符合預期。
+  * puppeteer-core（headless、chromium-browser、`--no-sandbox`、viewport 390x844，腳本存 scratchpad）自測 easy #11 共 16 項檢查全數通過：正解點格提交->結案畫面且 progress 標記 cleared 並推進 unlocked.easy；故意錯一格（自洽但不符）提交->錯誤回饋對話且 wrong_submits=1、未點名線索；連三次錯誤->出現「請特別重讀線索」且 wrong_submits=3；提示按鈕初始鎖定且 disabled、錯 1 次後顯示「委託第 1 條提示」、委託後 MascotPoint 對話框出現正確提示文字且 hints_used=1；全程 console/page error 為 0。測後已 `pkill` 收掉 vite preview 與 puppeteer chromium，port 4176 釋放，未動系統既有常駐 chromium。
+* 已知問題／限制：
+  1. 自測期間曾遇一個「測試工具（非產品）」陷阱並已修正：puppeteer 由 `.../` 導到 `.../#/stage/11` 只變更 hash、不觸發真正 reload，記憶體中的 Pinia store 會殘留前一題已解狀態，導致下一題起手非空白；解法是重置時強制 `page.reload()` 讓 store 重讀已清空的 localStorage。產品碼正常，僅測試 harness 需注意此點。
+  2. wrong 的 `relatedClueIndex` 取「第一條與玩家指派矛盾的線索」；對唯一解題庫，任何自洽但錯的排列必違反至少一條線索，故正常都會有值；validator 對 answers 缺失（decodeAnswers 回 null）有以「線索是否全部自洽」的後備判定，正常題庫不會走到。
+  3. 跨矩陣一致性只在 `grid_mode==='full'` 啟用（anchored 模式所有子矩陣都含錨定類別、無跨維度約束，天然一致）。
+  4. 卡片系統、翻牌動效、收藏冊、streak 顯示仍非本 Sprint 範圍；過關畫面為簡易版，正式卡片 Sprint 6 接手。
+* 給 Sprint 6 的介接說明（過關事件資料形狀）：過關時 StageView 會 `dispatch` DOM 事件 `noir:stage-cleared`，`event.detail` 為：
+  ```
+  {
+    stageId,          // number，全域唯一關卡 id
+    difficulty,       // 'easy' | 'medium' | 'hard'（tutorial 走 TutorialView，不經此）
+    title,            // 關卡標題字串
+    stageOrdinal,     // number|null，該難度題庫陣列中的序數（1-based）
+    elapsed,          // number，本關偵辦秒數
+    hints_used,       // number，已委託提示數
+    wrong_submits,    // number，錯誤提交次數
+    wasStruggle       // boolean，wrong_submits>=3（適用毅力卡，見 5.2 節）
+  }
+  ```
+  Sprint 6 卡片 store 可改為直接呼叫或加一個此事件的 listener 發卡（結案卡必得、wasStruggle 追加毅力卡、里程碑依 stageOrdinal/難度全破判定），`handleSolved()` 內已留 TODO 標記介接位置，屆時不需改動 StageView 的提交流程。本關統計（用時、提示、錯誤次數）也已同步寫入 `progress.stage_states[stageId]`，卡面統計可由此讀取。
+* 下一步：Sprint 6 接發卡引擎、翻牌動效、結案檔案室與卡池文案，並把過關畫面升級為正式結案卡；建議同步補「答錯->困惑回饋->答對->發卡」的 E2E。test-unit 代理可針對 `src/logic/validator.js` 補單元測試（五步驟各分支、before 線索的 steps 判定、full 模式 inconsistent 案例、relatedClueIndex 點名），validator 的 `_internals` 已匯出各純函式便於個別驗證。
