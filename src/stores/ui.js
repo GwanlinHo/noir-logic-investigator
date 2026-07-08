@@ -6,6 +6,7 @@ import { defineStore } from 'pinia'
 //   #/              -> 事務所首頁
 //   #/select/easy   -> 難度選擇畫面，分頁停在 easy（可為 easy/medium/hard）
 //   #/stage/12      -> 第 12 關（以全域唯一的 stage_id 定位）
+//   #/collection    -> 結案檔案室（Sprint 6）
 
 function parseHash(hash) {
   const clean = (hash || '').replace(/^#/, '')
@@ -18,12 +19,15 @@ function parseHash(hash) {
     const stageId = Number(parts[1])
     return { view: 'stage', difficulty: null, stageId: Number.isFinite(stageId) ? stageId : null }
   }
+  if (parts[0] === 'collection') {
+    return { view: 'collection', difficulty: null, stageId: null }
+  }
   return { view: 'home', difficulty: null, stageId: null }
 }
 
 export const useUiStore = defineStore('ui', {
   state: () => ({
-    currentView: 'home', // 'home' | 'select' | 'stage'
+    currentView: 'home', // 'home' | 'select' | 'stage' | 'collection'
     currentDifficulty: null, // 'select' 畫面目前停留的難度分頁
     currentStageId: null, // 'stage' 畫面目前顯示的關卡 id
     _hashListenerBound: false,
@@ -60,6 +64,12 @@ export const useUiStore = defineStore('ui', {
 
     goStage(stageId) {
       const hash = `#/stage/${stageId}`
+      window.location.hash = hash
+      this._applyHash(hash)
+    },
+
+    goCollection() {
+      const hash = '#/collection'
       window.location.hash = hash
       this._applyHash(hash)
     },

@@ -23,6 +23,10 @@ function openTutorial() {
   ui.goStage(1)
 }
 
+function openCollection() {
+  ui.goCollection()
+}
+
 function confirmName() {
   const trimmed = nameInput.value.trim().slice(0, NAME_MAX_LENGTH)
   progress.setPartnerName(trimmed || DEFAULT_PARTNER_NAME)
@@ -66,6 +70,14 @@ function skipName() {
         @click="openTutorial"
       >
         新手教學：偵探入門
+      </button>
+
+      <button
+        type="button"
+        class="font-interface text-noir-muted px-6 py-2 rounded-lg text-sm hover:text-noir-accent transition-colors"
+        @click="openCollection"
+      >
+        結案檔案室
       </button>
     </div>
 

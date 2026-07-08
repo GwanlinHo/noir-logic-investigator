@@ -211,3 +211,36 @@
 * 建議：
   1. `validateStage` 目前對「incomplete」不區分「過多」與「過少」的文案語意（皆是 missing 正負號），StageView 端若要更精準地提示「你點太多了」而非泛用「推論尚未完成」，可考慮讓 UI 依 `missing<0` 另外分支措辭（非本輪修改範圍，僅供 dev-core／dev-ui 參考）。
   2. `useMatrix.js` 的 `isSubgridComplete`（教學關完成判定用）與 `parseCellKey`（目前似無呼叫端使用）本輪未列入測試範圍，若後續有教學關關卡邏輯異動，建議一併補測。
+
+---
+
+## 2026-07-08 Sprint 6 / dev-ui (sonnet)
+
+* 完成：鼓勵卡片發卡引擎、卡面元件與翻牌動效、結案檔案室、StageView 正式接上卡片流程、題庫擴充至全部 56 關。新增／修改檔案：
+  * `src/stores/cards.js`（新增）：`loadPool()` 以 `import.meta.env.BASE_URL` 拼接 fetch `cards.json`（同 catalog.js 作法），結果快取於 store。`issueCards(detail)` 依 Sprint 5 留下的 `noir:stage-cleared` detail 形狀發卡（不再另掛事件監聽器，StageView 直接呼叫）：結案卡必發（`_pickQuote('clear', progress)` 避開近 5 張同型卡片用過的 quote_id，池子太小篩到全空則退回整池，保證一定拿得到卡）；`detail.wasStruggle` 時加發毅力卡（同一避重複邏輯）；里程碑依「結案卡總數」（非 stage_states 計數，因教學關不經此流程）檢查 `clears_1/5/10/20/40`、依 `catalog.stagesByDifficulty[difficulty]` 每關 `stage_states.cleared` 全真檢查 `easy_all/medium_all/hard_all`、`progress.streak.days>=7` 檢查 `streak_7`，每個 key 用 `progress.cards` 是否已含該 `milestone_key` 判斷只發一次。卡片記錄形狀依規格 `{ card_id, type, stage_id, quote_id|milestone_key, earned_at, stats }` 寫入 `progress.cards`（`card_id` 用時間戳+遞增序號避免同毫秒兩張卡撞號）。streak 天數本身沿用 Sprint 3 `progress.markStageCleared` 既有的比對邏輯（同日不動/隔天+1/斷檔重置為 1），本 store 只讀不寫。
+  * `src/components/CaseCard.vue`（新增）：卡面元件，`card` prop 驅動全部內容，內部用 `useCatalogStore`／`useCardsStore` 自行解析 `stage`／鼓勵語／里程碑標題／下一關 teaser，StageView 與 CollectionView 皆可直接傳一個 card 物件使用、不需各自重複解析邏輯。視覺：結案卡＝羊皮紙底（`bg-noir-paper`）＋霧金細框（SVG `rect` stroke 3px `noir-accent`）；毅力卡＝深夜綠底（`bg-noir-gridBg`）＋同霧金細框；里程碑卡＝墨碳底（`bg-noir-abyss`）＋紅銅粗框（SVG stroke 9px，新增 `--color-noir-copper: #B5602A` 色票變數於 `style.css`，不影響既有色票）＋以里程碑標題取代案件編號。四角另加 SVG 折角裝飾線。卡背固定墨碳深淵底＋SVG 放大鏡紋 pattern＋置中大放大鏡圖示。翻牌動效純 CSS 3D transform（`perspective` + `rotateY(180deg)` + `backface-visibility:hidden`），預設 600ms 後自動翻正、點擊可提前觸發；`prefers-reduced-motion: reduce` 時跳過動畫直接顯示正面（JS 端用 `matchMedia` 判斷 + CSS `@media` 雙重保險，關閉 transition）。`startFlipped` prop 供收藏冊放大檢視直接顯示正面、不重跑動效。里程碑卡不顯示統計列與 teaser（`showStatsAndTeaser` 僅 clear/grit 且有對應 stage 時為真）。只 import 既有 `MascotCheer`（縮小至 `w-14 h-14`），未動 Mascot*.vue。
+  * `src/views/StageView.vue`（改寫過關流程介接點）：新增 `issuedCards`／`cardCursor` 狀態，`handleSolved()` 改為 async，`markStageCleared` 與既有 `noir:stage-cleared` DOM 事件保留不動，新增 `await cardsStore.issueCards(payload)` 取得本次發出的卡片陣列；結案畫面改為逐張展示 `CaseCard`（多張時顯示「下一張」按鈕與「第 X / Y 張卡片」計數，最後一張才出現「下一份卷宗／返回卷宗架／返回事務所」按鈕列）；卡池離線尚未快取到（`issuedCards` 為空陣列）時退回 Sprint 5 原本的簡易文字結案版面，確保過關流程不被卡住。`onMounted` 新增 `cardsStore.loadPool()` 預先載入。
+  * `src/views/CollectionView.vue`（新增，結案檔案室）：蒐集進度列（結案卡 N/三難度題庫總和、里程碑卡 N/9、毅力卡 N 張，`onMounted` 會 `loadIndex` + 並行 `loadStages` 三個難度以取得正確分母）；卡片網格（手機單欄／`sm:`兩欄／`md:`三欄／`lg:`四欄，內容較多故手機刻意單欄避免卡面文字被裁切）用 `CaseCard :start-flipped="true"` 直接顯示正面，點擊開合放大檢視 modal；空狀態（`progress.cards.length===0`）顯示 `MascotSleep` ＋ 指定文案。
+  * `src/views/HomeView.vue`：新增「結案檔案室」導覽按鈕（`ui.goCollection()`）。
+  * `src/stores/ui.js`：新增 `#/collection` hash 路由解析與 `goCollection()` action，`currentView` 型別註解同步補上 `'collection'`。
+  * `src/App.vue`：新增 `CollectionView` 條件渲染分支。
+  * `src/style.css`：新增 `--color-noir-copper` 色票變數（里程碑卡專用，見上）。
+  * 全程未修改 `tools/`、`tests/`、任何 `Mascot*.vue`，未執行任何 `git`／`npm install` 指令。
+* 題庫擴充（`node tools/generate.mjs` + `node tools/validate-stages.mjs`，皆在 Pi 本機執行，三個難度合計耗時約 3 秒，遠低於 10 分鐘門檻，故 hard 直接以規格要求的 `--count 15` 完成、未縮減）：
+  * `public/data/easy.json`：`--difficulty easy --count 20 --seed 42`，stage_id 11-30。
+  * `public/data/medium.json`：`--difficulty medium --count 20 --seed 43`，stage_id 41-60。
+  * `public/data/hard.json`：`--difficulty hard --count 15 --seed 44`，stage_id 71-85。
+  * 三檔皆整檔覆蓋（取代 Sprint 2 遺留的 easy10/medium3/hard2 佔位題庫）。`node tools/validate-stages.mjs` 全綠：合計 56 關（tutorial 1 + easy 20 + medium 20 + hard 15），錯誤 0 項。
+* 測試結果：
+  * `npm run build` 通過（PWA precache 16 entries / 511.8 KiB，題庫擴充後 precache 體積仍遠低於 v2 6.1 節估計上限）。
+  * `npm test`（vitest）5 檔 55 例全綠、無回歸（本 Sprint 未新增測試檔，卡片系統單元測試歸 test-unit 代理）。
+  * `node tools/validate-stages.mjs` 全綠（見上）。
+  * puppeteer-core（headless、系統 `chromium-browser`、`--no-sandbox`、viewport 390x844，`vite preview` 本機伺服 `dist/`，腳本存於 scratchpad 未進 repo）自測 24 項檢查全數通過：全新狀態進入結案檔案室顯示 `MascotSleep` 空狀態文案；easy #11 正解提交後出現翻牌卡片、600ms 後自動翻正面、第一張為結案卡、發出「結案卡＋里程碑 clears_1」共 2 張且「下一張」／里程碑卡「事務所開張」皆正確顯示；`progress.cards`／`unlocked.easy` 寫入正確；easy #12 建構「自洽但與正解不同」的錯位指派、連續 3 次錯誤提交皆正確觸發困惑回饋且 `wrong_submits` 累積為 3、修正為正解後過關發出「結案卡＋毅力卡」共 2 張（`wasStruggle` 判定正確）；結案檔案室蒐集進度列顯示「結案卡 2/55（三難度題庫總和，非單一難度）」「里程碑卡 1/9」「毅力卡 1 張」、卡片網格 4 張、點卡片可放大檢視；全程 console/page error 為 0。另以桌面 1280 寬與手機 390 寬分別截圖肉眼核對結案卡（霧金細框、羊皮紙底）、里程碑卡（紅銅粗框、墨碳底）視覺區分明顯，卡背放大鏡紋與翻牌動效正常。
+* 除錯記錄：自測腳本第一版有一個測試腳本本身的 bug（非產品缺陷）——`clickCellByAria` 輔助函式內部已執行一次點擊，但撰寫「修正錯誤指派為正解」的步驟時，又對回傳的元素多點了一次／兩次，導致格子被多循環一輪（O 誤變 X、或 0→1→2→0 繞回空白），造成修正後仍判定為 `wrong`／`incomplete`；修正為「扣除 `clickCellByAria` 內建的那一次點擊」後恢復正常。另一個純視覺瑕疵（已修正，非邏輯缺陷）：`CollectionView.vue` 卡片網格手機版原設 2 欄，`CaseCard` 固定長寬比在 ~170px 寬時內容（鼓勵語、統計列、teaser）會被卡面 `overflow:hidden` 裁切，改為手機單欄（`grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4`）並補上 `line-clamp` 後解決，桌機／平板欄數不受影響。
+* 已知問題／限制：
+  1. 進度代碼匯出／匯入（6.2 節「排 Sprint 6 末位，可延後」）本輪未實作，維持既有 localStorage-only 儲存；若之後要補，建議另開一個工作單元、不與卡片系統混在一起。
+  2. Lighthouse PWA 稽核、iOS Safari／Android Chrome 實機驗收（7.1 節）本輪未執行，僅完成 puppeteer headless 自測與桌面/手機視口截圖比對，兩者仍待部署後另行安排。
+  3. `CaseCard.vue` 的 SVG 邊框與放大鏡紋為手刻簡化版（非女兒定稿的角色姿勢等級的精緻度），若後續美術複核覺得不夠精緻，可再迭代，不影響功能與資料正確性。
+  4. 卡片系統目前無「卡片已讀/未讀」或「新卡片」提示，結案檔案室按 `earned_at` 新到舊排序即代表最新獲得，未來若想強化蒐集慾可再加提示徽章。
+  5. `issueCards()` 在卡池離線且從未快取成功時回傳空陣列（StageView 走簡易後備結案版面），此時玩家該次過關實際上完全沒有拿到任何卡片記錄（非「延後補發」），這與規格「全部資料存 localStorage，離線可發卡」的預期略有落差，但屬於「PWA 尚未完成首次安裝快取」的極端情況（cards.json 本身已在 precache 清單內，正常離線情境不會發生），本輪判斷風險可接受、未進一步處理。
+* 下一步：全部六個 Sprint 功能面已完成，建議下一輪由主控／測試代理收尾：test-unit 針對 `src/stores/cards.js`（避重複抽卡、里程碑只發一次、`_difficultyAllCleared` 邊界）與 `CaseCard.vue` 補測試；test-e2e 補「教學關到過關領卡」「收藏冊」「離線模式」等 7.1 節測試矩陣涵蓋但尚未自動化的項目；主控排 Lighthouse CI 與實機驗收、決定是否要補進度代碼匯出／匯入；確認全部通過後再交由使用者執行 `git add`／`commit`／`push`（本代理鐵律不可執行 git，未做任何提交）。

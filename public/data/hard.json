@@ -5,39 +5,69 @@
       "stage_id": 71,
       "title": "午夜快車・第 71 號懸案（特聘神探）",
       "difficulty": "hard",
-      "description": "午夜快車在暴風雪中停駛，頭等車廂裡一名旅客再也沒有醒來。列車長把所有人的口供交到你手上——真相就藏在這班車的每一節車廂之間。",
+      "description": "汽笛長鳴的深夜，一樁竊案驚動了整列快車。乘客各執一詞，唯有交叉比對時間、車廂與隨身之物，才能揪出說謊的那一位。",
       "clues": [
         {
-          "text": "在時刻表上，持有鍍金打火機的那位的身影比持有皮質手套的那位更早出現。",
+          "text": "待在頭等臥舖的那位比持有絲質圍巾的那位整整早了2個時段現身。",
           "cond": {
             "op": "before",
             "a": {
-              "cat": "items",
-              "val": "鍍金打火機"
+              "cat": "locations",
+              "val": "頭等臥舖"
             },
             "b": {
               "cat": "items",
-              "val": "皮質手套"
+              "val": "絲質圍巾"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "在時刻表上，待在吸菸室的那位的身影比待在行李車廂的那位更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "吸菸室"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "行李車廂"
             },
             "steps": null
           }
         },
         {
-          "text": "車廂裡的耳語透露：在21:45現身的那位和持有銀懷錶的那位其實是同一個人。",
+          "text": "在午夜零時現身的那位與待在行李車廂的那位絕非同一人，兩人的行蹤兜不攏。",
           "cond": {
-            "op": "link",
+            "op": "neg",
             "a": {
               "cat": "times",
-              "val": "21:45"
+              "val": "午夜零時"
             },
             "b": {
-              "cat": "items",
-              "val": "銀懷錶"
+              "cat": "locations",
+              "val": "行李車廂"
             }
           }
         },
         {
-          "text": "對照時刻表，持有鍍金打火機的那位的行蹤比待在頭等臥舖的那位早了1格。",
+          "text": "對照時刻表，包商人的行蹤比費醫生早了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "費醫生"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "在時刻表上，持有鍍金打火機的那位的身影比待在頭等臥舖的那位更早出現。",
           "cond": {
             "op": "before",
             "a": {
@@ -48,25 +78,25 @@
               "cat": "locations",
               "val": "頭等臥舖"
             },
-            "steps": 1
+            "steps": null
           }
         },
         {
-          "text": "在午夜零時現身的那位與待在餐車的那位絕非同一人，兩人的行蹤兜不攏。",
+          "text": "在21:45現身的那位與持有皮質手套的那位絕非同一人，兩人的行蹤兜不攏。",
           "cond": {
             "op": "neg",
             "a": {
               "cat": "times",
-              "val": "午夜零時"
+              "val": "21:45"
             },
             "b": {
-              "cat": "locations",
-              "val": "餐車"
+              "cat": "items",
+              "val": "皮質手套"
             }
           }
         },
         {
-          "text": "對照時刻表，待在吸菸室的那位的行蹤比待在司機室的那位早了2格。",
+          "text": "待在吸菸室的那位離開視線的時間，明顯早於待在司機室的那位。",
           "cond": {
             "op": "before",
             "a": {
@@ -77,16 +107,875 @@
               "cat": "locations",
               "val": "司機室"
             },
-            "steps": 2
+            "steps": null
           }
         },
         {
-          "text": "對照時刻表，葛神父的行蹤比包商人早了1格。",
+          "text": "在時刻表上，葛神父的身影比莫伯爵夫人更早出現。",
           "cond": {
             "op": "before",
             "a": {
               "cat": "persons",
               "val": "葛神父"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "莫伯爵夫人比包商人整整早了1個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "steps": 1
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "莫伯爵夫人",
+            "葛神父",
+            "包商人",
+            "費醫生"
+          ],
+          "times": [
+            "21:00",
+            "21:45",
+            "午夜零時",
+            "01:20"
+          ],
+          "locations": [
+            "頭等臥舖",
+            "行李車廂",
+            "司機室",
+            "吸菸室"
+          ],
+          "items": [
+            "鍍金打火機",
+            "絲質圍巾",
+            "旅行日記",
+            "皮質手套"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IuiOq+S8r+eIteWkq+S6uiIsInRpbWVzIjoiMjE6NDUiLCJsb2NhdGlvbnMiOiLpoK3nrYnoh6XoiJYiLCJpdGVtcyI6IuaXheihjOaXpeiomCJ9LHsicGVyc29ucyI6IuiRm+elnueItiIsInRpbWVzIjoiMjE6MDAiLCJsb2NhdGlvbnMiOiLlkLjoj7jlrqQiLCJpdGVtcyI6IumNjemHkeaJk+eBq+apnyJ9LHsicGVyc29ucyI6IuWMheWVhuS6uiIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi5Y+45qmf5a6kIiwiaXRlbXMiOiLnmq7os6rmiYvlpZcifSx7InBlcnNvbnMiOiLosrvphqvnlJ8iLCJ0aW1lcyI6IjAxOjIwIiwibG9jYXRpb25zIjoi6KGM5p2O6LuK5buCIiwiaXRlbXMiOiLntbLos6rlnI3lt74ifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「待在頭等臥舖的那位比持有絲質圍巾的那位整整早了2個時段現身。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「待在吸菸室的那位離開視線的時間，明顯早於待在司機室的那位。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——葛神父的時段，八成就是21:00。"
+      ],
+      "generator_seed": 44000203,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 5,
+        "clueCount": 9
+      }
+    },
+    {
+      "stage_id": 72,
+      "title": "濱海郵輪・第 72 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "海上無處可逃，一件貴重之物在午夜前不翼而飛。乘客的說詞像浪一樣起伏，唯有理清時間與艙房才能靠岸。",
+      "clues": [
+        {
+          "text": "日誌顯示，待在救生艇區的那位的行蹤比待在鍋爐機艙的那位提前了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "救生艇區"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "鍋爐機艙"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "日誌顯示，待在救生艇區的那位的行蹤比待在上層甲板的那位提前了3格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "救生艇區"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "上層甲板"
+            },
+            "steps": 3
+          }
+        },
+        {
+          "text": "在七時半現身的那位，其實就是持有航海羅盤的那位，同一個人罷了。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "七時半"
+            },
+            "b": {
+              "cat": "items",
+              "val": "航海羅盤"
+            }
+          }
+        },
+        {
+          "text": "日誌顯示，待在救生艇區的那位的行蹤比持有珍珠項鍊的那位提前了3格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "救生艇區"
+            },
+            "b": {
+              "cat": "items",
+              "val": "珍珠項鍊"
+            },
+            "steps": 3
+          }
+        },
+        {
+          "text": "待在救生艇區的那位比持有象牙菸嘴的那位早了1個時段離席。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "救生艇區"
+            },
+            "b": {
+              "cat": "items",
+              "val": "象牙菸嘴"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "日誌顯示，樂領事的行蹤比藍歌手提前了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "樂領事"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "藍歌手"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "樂領事回艙的時刻，早於佟富商。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "樂領事"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "佟富商"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "樂領事比蘇畫家早了2個時段離席。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "樂領事"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "steps": 2
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "藍歌手",
+            "佟富商",
+            "樂領事",
+            "蘇畫家"
+          ],
+          "times": [
+            "七時半",
+            "晚間九時",
+            "十時整",
+            "深夜一時"
+          ],
+          "locations": [
+            "圖書沙龍",
+            "鍋爐機艙",
+            "救生艇區",
+            "上層甲板"
+          ],
+          "items": [
+            "象牙菸嘴",
+            "珍珠項鍊",
+            "空酒瓶",
+            "航海羅盤"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IuiXjeatjOaJiyIsInRpbWVzIjoi5pma6ZaT5Lmd5pmCIiwibG9jYXRpb25zIjoi6Y2L54iQ5qmf6ImZIiwiaXRlbXMiOiLosaHniZnoj7jlmLQifSx7InBlcnNvbnMiOiLkvZ/lr4zllYYiLCJ0aW1lcyI6Iua3seWknOS4gOaZgiIsImxvY2F0aW9ucyI6IuS4iuWxpOeUsuadvyIsIml0ZW1zIjoi54+N54+g6aCF6Y2KIn0seyJwZXJzb25zIjoi5qiC6aCY5LqLIiwidGltZXMiOiLkuIPmmYLljYoiLCJsb2NhdGlvbnMiOiLmlZHnlJ/oiYfljYAiLCJpdGVtcyI6IuiIqua1t+e+heebpCJ9LHsicGVyc29ucyI6IuiYh+eVq+WutiIsInRpbWVzIjoi5Y2B5pmC5pW0IiwibG9jYXRpb25zIjoi5ZyW5pu45rKZ6b6NIiwiaXRlbXMiOiLnqbrphZLnk7YifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「在七時半現身的那位，其實就是持有航海羅盤的那位，同一個人罷了。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「樂領事比蘇畫家早了2個時段離席。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——蘇畫家的隨身物品，八成就是空酒瓶。"
+      ],
+      "generator_seed": 44000305,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 5,
+        "clueCount": 8
+      }
+    },
+    {
+      "stage_id": 73,
+      "title": "午夜快車・第 73 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "汽笛長鳴的深夜，一樁竊案驚動了整列快車。乘客各執一詞，唯有交叉比對時間、車廂與隨身之物，才能揪出說謊的那一位。",
+      "clues": [
+        {
+          "text": "別被誤導了，在22:30現身的那位和待在司機室的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "22:30"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "司機室"
+            }
+          }
+        },
+        {
+          "text": "持有鍍金打火機的那位比待在行李車廂的那位整整早了3個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "行李車廂"
+            },
+            "steps": 3
+          }
+        },
+        {
+          "text": "對照時刻表，待在頭等臥舖的那位的行蹤比持有絲質圍巾的那位早了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            },
+            "b": {
+              "cat": "items",
+              "val": "絲質圍巾"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "在21:45現身的那位與待在頭等臥舖的那位絕非同一人，兩人的行蹤兜不攏。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "21:45"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            }
+          }
+        },
+        {
+          "text": "在時刻表上，葛神父的身影比麥小姐更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "車廂裡的耳語透露：在午夜零時現身的那位和持有旅行日記的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "午夜零時"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        },
+        {
+          "text": "麥小姐比韓上校整整早了1個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "韓上校"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "對照時刻表，葛神父的行蹤比費醫生早了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "費醫生"
+            },
+            "steps": 1
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "麥小姐",
+            "費醫生",
+            "葛神父",
+            "韓上校"
+          ],
+          "times": [
+            "21:00",
+            "21:45",
+            "22:30",
+            "午夜零時"
+          ],
+          "locations": [
+            "頭等臥舖",
+            "司機室",
+            "觀景車廂",
+            "行李車廂"
+          ],
+          "items": [
+            "旅行日記",
+            "皮質手套",
+            "鍍金打火機",
+            "絲質圍巾"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6Ium6peWwj+WnkCIsInRpbWVzIjoiMjI6MzAiLCJsb2NhdGlvbnMiOiLop4Dmma/ou4rlu4IiLCJpdGVtcyI6IuearuizquaJi+WllyJ9LHsicGVyc29ucyI6Iuiyu+mGq+eUnyIsInRpbWVzIjoiMjE6NDUiLCJsb2NhdGlvbnMiOiLlj7jmqZ/lrqQiLCJpdGVtcyI6Iue1suizquWcjeW3viJ9LHsicGVyc29ucyI6IuiRm+elnueItiIsInRpbWVzIjoiMjE6MDAiLCJsb2NhdGlvbnMiOiLpoK3nrYnoh6XoiJYiLCJpdGVtcyI6IumNjemHkeaJk+eBq+apnyJ9LHsicGVyc29ucyI6Iumfk+S4iuagoSIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi6KGM5p2O6LuK5buCIiwiaXRlbXMiOiLml4XooYzml6XoqJgifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「車廂裡的耳語透露：在午夜零時現身的那位和持有旅行日記的那位其實是同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「在時刻表上，葛神父的身影比麥小姐更早出現。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——葛神父的時段，八成就是21:00。"
+      ],
+      "generator_seed": 44000407,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 6,
+        "clueCount": 8
+      }
+    },
+    {
+      "stage_id": 74,
+      "title": "午夜快車・第 74 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "午夜快車在暴風雪中停駛，頭等車廂裡一名旅客再也沒有醒來。列車長把所有人的口供交到你手上——真相就藏在這班車的每一節車廂之間。",
+      "clues": [
+        {
+          "text": "韓上校比麥小姐整整早了1個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "韓上校"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "待在吸菸室的那位，正是持有絲質圍巾的那位——這兩條線索指向同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "吸菸室"
+            },
+            "b": {
+              "cat": "items",
+              "val": "絲質圍巾"
+            }
+          }
+        },
+        {
+          "text": "車廂裡的耳語透露：在22:30現身的那位和待在司機室的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "22:30"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "司機室"
+            }
+          }
+        },
+        {
+          "text": "在時刻表上，待在司機室的那位的身影比持有鍍金打火機的那位更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "司機室"
+            },
+            "b": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "持有旅行日記的那位比待在司機室的那位整整早了1個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "旅行日記"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "司機室"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "待在行李車廂的那位離開視線的時間，明顯早於持有銀懷錶的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "行李車廂"
+            },
+            "b": {
+              "cat": "items",
+              "val": "銀懷錶"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "包商人離開視線的時間，明顯早於韓上校。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "韓上校"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "在時刻表上，麥小姐的身影比葛神父更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "steps": null
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "麥小姐",
+            "包商人",
+            "葛神父",
+            "韓上校"
+          ],
+          "times": [
+            "21:00",
+            "21:45",
+            "22:30",
+            "01:20"
+          ],
+          "locations": [
+            "觀景車廂",
+            "吸菸室",
+            "司機室",
+            "行李車廂"
+          ],
+          "items": [
+            "絲質圍巾",
+            "鍍金打火機",
+            "旅行日記",
+            "銀懷錶"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6Ium6peWwj+WnkCIsInRpbWVzIjoiMjI6MzAiLCJsb2NhdGlvbnMiOiLlj7jmqZ/lrqQiLCJpdGVtcyI6IumKgOaHt+mMtiJ9LHsicGVyc29ucyI6IuWMheWVhuS6uiIsInRpbWVzIjoiMjE6MDAiLCJsb2NhdGlvbnMiOiLlkLjoj7jlrqQiLCJpdGVtcyI6Iue1suizquWcjeW3viJ9LHsicGVyc29ucyI6IuiRm+elnueItiIsInRpbWVzIjoiMDE6MjAiLCJsb2NhdGlvbnMiOiLop4Dmma/ou4rlu4IiLCJpdGVtcyI6IumNjemHkeaJk+eBq+apnyJ9LHsicGVyc29ucyI6Iumfk+S4iuagoSIsInRpbWVzIjoiMjE6NDUiLCJsb2NhdGlvbnMiOiLooYzmnY7ou4rlu4IiLCJpdGVtcyI6IuaXheihjOaXpeiomCJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「車廂裡的耳語透露：在22:30現身的那位和待在司機室的那位其實是同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「包商人離開視線的時間，明顯早於韓上校。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——包商人的隨身物品，八成就是絲質圍巾。"
+      ],
+      "generator_seed": 44000509,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 5,
+        "clueCount": 8
+      }
+    },
+    {
+      "stage_id": 75,
+      "title": "午夜快車・第 75 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "午夜快車在暴風雪中停駛，頭等車廂裡一名旅客再也沒有醒來。列車長把所有人的口供交到你手上——真相就藏在這班車的每一節車廂之間。",
+      "clues": [
+        {
+          "text": "別被誤導了，待在餐車的那位和持有銀懷錶的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "locations",
+              "val": "餐車"
+            },
+            "b": {
+              "cat": "items",
+              "val": "銀懷錶"
+            }
+          }
+        },
+        {
+          "text": "持有旅行日記的那位比待在頭等臥舖的那位整整早了2個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "旅行日記"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "車廂裡的耳語透露：在21:00現身的那位和持有銀懷錶的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "21:00"
+            },
+            "b": {
+              "cat": "items",
+              "val": "銀懷錶"
+            }
+          }
+        },
+        {
+          "text": "待在行李車廂的那位，正是持有絲質圍巾的那位——這兩條線索指向同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "行李車廂"
+            },
+            "b": {
+              "cat": "items",
+              "val": "絲質圍巾"
+            }
+          }
+        },
+        {
+          "text": "葛神父比麥小姐整整早了1個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "在時刻表上，麥小姐的身影比韓上校更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "韓上校"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "對照時刻表，葛神父的行蹤比莫伯爵夫人早了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "steps": 2
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "莫伯爵夫人",
+            "韓上校",
+            "葛神父",
+            "麥小姐"
+          ],
+          "times": [
+            "21:00",
+            "22:30",
+            "23:15",
+            "午夜零時"
+          ],
+          "locations": [
+            "司機室",
+            "行李車廂",
+            "餐車",
+            "頭等臥舖"
+          ],
+          "items": [
+            "皮質手套",
+            "銀懷錶",
+            "旅行日記",
+            "絲質圍巾"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IuiOq+S8r+eIteWkq+S6uiIsInRpbWVzIjoiMjM6MTUiLCJsb2NhdGlvbnMiOiLooYzmnY7ou4rlu4IiLCJpdGVtcyI6Iue1suizquWcjeW3viJ9LHsicGVyc29ucyI6Iumfk+S4iuagoSIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi6aCt562J6Iel6IiWIiwiaXRlbXMiOiLnmq7os6rmiYvlpZcifSx7InBlcnNvbnMiOiLokZvnpZ7niLYiLCJ0aW1lcyI6IjIxOjAwIiwibG9jYXRpb25zIjoi5Y+45qmf5a6kIiwiaXRlbXMiOiLpioDmh7fpjLYifSx7InBlcnNvbnMiOiLpuqXlsI/lp5AiLCJ0aW1lcyI6IjIyOjMwIiwibG9jYXRpb25zIjoi6aSQ6LuKIiwiaXRlbXMiOiLml4XooYzml6XoqJgifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「車廂裡的耳語透露：在21:00現身的那位和持有銀懷錶的那位其實是同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「對照時刻表，葛神父的行蹤比莫伯爵夫人早了2格。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——莫伯爵夫人的隨身物品，八成就是絲質圍巾。"
+      ],
+      "generator_seed": 44000611,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 6,
+        "clueCount": 7
+      }
+    },
+    {
+      "stage_id": 76,
+      "title": "午夜快車・第 76 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "汽笛長鳴的深夜，一樁竊案驚動了整列快車。乘客各執一詞，唯有交叉比對時間、車廂與隨身之物，才能揪出說謊的那一位。",
+      "clues": [
+        {
+          "text": "車廂裡的耳語透露：在21:00現身的那位和待在觀景車廂的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "21:00"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "觀景車廂"
+            }
+          }
+        },
+        {
+          "text": "待在頭等臥舖的那位離開視線的時間，明顯早於待在餐車的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "餐車"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "待在觀景車廂的那位比待在吸菸室的那位整整早了2個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "觀景車廂"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "吸菸室"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "車廂裡的耳語透露：待在吸菸室的那位和持有銀懷錶的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "吸菸室"
+            },
+            "b": {
+              "cat": "items",
+              "val": "銀懷錶"
+            }
+          }
+        },
+        {
+          "text": "在時刻表上，持有旅行日記的那位的身影比持有鍍金打火機的那位更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "旅行日記"
+            },
+            "b": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "對照時刻表，麥小姐的行蹤比包商人早了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
             },
             "b": {
               "cat": "persons",
@@ -96,22 +985,850 @@
           }
         },
         {
-          "text": "莫伯爵夫人離開視線的時間，明顯早於葛神父。",
+          "text": "車廂裡的耳語透露：在22:30現身的那位和持有鍍金打火機的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "22:30"
+            },
+            "b": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            }
+          }
+        },
+        {
+          "text": "對照時刻表，包商人的行蹤比莫伯爵夫人早了2格。",
           "cond": {
             "op": "before",
             "a": {
               "cat": "persons",
-              "val": "莫伯爵夫人"
+              "val": "包商人"
             },
             "b": {
               "cat": "persons",
-              "val": "葛神父"
+              "val": "莫伯爵夫人"
+            },
+            "steps": 2
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "包商人",
+            "莫伯爵夫人",
+            "韓上校",
+            "麥小姐"
+          ],
+          "times": [
+            "21:00",
+            "22:30",
+            "23:15",
+            "01:20"
+          ],
+          "locations": [
+            "觀景車廂",
+            "頭等臥舖",
+            "吸菸室",
+            "餐車"
+          ],
+          "items": [
+            "鍍金打火機",
+            "銀懷錶",
+            "旅行日記",
+            "褪色車票"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IuWMheWVhuS6uiIsInRpbWVzIjoiMjI6MzAiLCJsb2NhdGlvbnMiOiLpoK3nrYnoh6XoiJYiLCJpdGVtcyI6IumNjemHkeaJk+eBq+apnyJ9LHsicGVyc29ucyI6IuiOq+S8r+eIteWkq+S6uiIsInRpbWVzIjoiMDE6MjAiLCJsb2NhdGlvbnMiOiLppJDou4oiLCJpdGVtcyI6IuikquiJsui7iuelqCJ9LHsicGVyc29ucyI6Iumfk+S4iuagoSIsInRpbWVzIjoiMjM6MTUiLCJsb2NhdGlvbnMiOiLlkLjoj7jlrqQiLCJpdGVtcyI6IumKgOaHt+mMtiJ9LHsicGVyc29ucyI6Ium6peWwj+WnkCIsInRpbWVzIjoiMjE6MDAiLCJsb2NhdGlvbnMiOiLop4Dmma/ou4rlu4IiLCJpdGVtcyI6IuaXheihjOaXpeiomCJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「車廂裡的耳語透露：待在吸菸室的那位和持有銀懷錶的那位其實是同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「待在頭等臥舖的那位離開視線的時間，明顯早於待在餐車的那位。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——麥小姐的隨身物品，八成就是旅行日記。"
+      ],
+      "generator_seed": 44000713,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 5,
+        "clueCount": 8
+      }
+    },
+    {
+      "stage_id": 77,
+      "title": "濱海郵輪・第 77 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "豪華郵輪駛離港口的第一夜，一場宴會後有人失蹤，甲板上只留下未竟的線索。船長把調查權交給了你。",
+      "clues": [
+        {
+          "text": "日誌顯示，待在圖書沙龍的那位的行蹤比持有空酒瓶的那位提前了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "圖書沙龍"
+            },
+            "b": {
+              "cat": "items",
+              "val": "空酒瓶"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "按航行日誌，待在宴會廳的那位比持有褪色照片的那位更早現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "宴會廳"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色照片"
             },
             "steps": null
           }
         },
         {
-          "text": "麥小姐離開視線的時間，明顯早於莫伯爵夫人。",
+          "text": "按航行日誌，樂領事比佟富商更早現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "樂領事"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "佟富商"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "持有航海羅盤的那位比持有空酒瓶的那位早了1個時段離席。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "航海羅盤"
+            },
+            "b": {
+              "cat": "items",
+              "val": "空酒瓶"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "持有象牙菸嘴的那位比待在上層甲板的那位早了2個時段離席。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "象牙菸嘴"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "上層甲板"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "藍歌手比聶記者早了3個時段離席。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "藍歌手"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "聶記者"
+            },
+            "steps": 3
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "樂領事",
+            "藍歌手",
+            "佟富商",
+            "聶記者"
+          ],
+          "times": [
+            "傍晚六時",
+            "晚間九時",
+            "十時整",
+            "深夜一時"
+          ],
+          "locations": [
+            "鍋爐機艙",
+            "圖書沙龍",
+            "宴會廳",
+            "上層甲板"
+          ],
+          "items": [
+            "空酒瓶",
+            "象牙菸嘴",
+            "航海羅盤",
+            "褪色照片"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IuaogumgmOS6iyIsInRpbWVzIjoi5pma6ZaT5Lmd5pmCIiwibG9jYXRpb25zIjoi5ZyW5pu45rKZ6b6NIiwiaXRlbXMiOiLoiKrmtbfnvoXnm6QifSx7InBlcnNvbnMiOiLol43mrYzmiYsiLCJ0aW1lcyI6IuWCjeaZmuWFreaZgiIsImxvY2F0aW9ucyI6IuWutOacg+W7syIsIml0ZW1zIjoi6LGh54mZ6I+45Zi0In0seyJwZXJzb25zIjoi5L2f5a+M5ZWGIiwidGltZXMiOiLljYHmmYLmlbQiLCJsb2NhdGlvbnMiOiLkuIrlsaTnlLLmnb8iLCJpdGVtcyI6IuepuumFkueTtiJ9LHsicGVyc29ucyI6IuiBtuiomOiAhSIsInRpbWVzIjoi5rex5aSc5LiA5pmCIiwibG9jYXRpb25zIjoi6Y2L54iQ5qmf6ImZIiwiaXRlbXMiOiLopKroibLnhafniYcifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「日誌顯示，待在圖書沙龍的那位的行蹤比持有空酒瓶的那位提前了1格。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「按航行日誌，待在宴會廳的那位比持有褪色照片的那位更早現身。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——聶記者的所在，八成就是鍋爐機艙。"
+      ],
+      "generator_seed": 44000815,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": false,
+        "propagationRounds": 3,
+        "clueCount": 6
+      }
+    },
+    {
+      "stage_id": 78,
+      "title": "古堡宅邸・第 78 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "風雨交加的夜晚，古堡主人被發現倒在書房，賓客受困於這座與世隔絕的宅邸。你必須在黎明前找出真凶。",
+      "clues": [
+        {
+          "text": "待在鐘樓的那位離開房間的時刻，早於持有獵槍的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "鐘樓"
+            },
+            "b": {
+              "cat": "items",
+              "val": "獵槍"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "持有羊皮遺囑的那位比持有褪色情書的那位早了1個時段離開。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "羊皮遺囑"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色情書"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "循著長廊的腳步聲，待在東廂臥室的那位與持有翡翠戒指的那位原是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "東廂臥室"
+            },
+            "b": {
+              "cat": "items",
+              "val": "翡翠戒指"
+            }
+          }
+        },
+        {
+          "text": "待在玫瑰花園的那位離開房間的時刻，早於持有翡翠戒指的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "玫瑰花園"
+            },
+            "b": {
+              "cat": "items",
+              "val": "翡翠戒指"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "循著長廊的腳步聲，待在鐘樓的那位與持有褪色情書的那位原是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "鐘樓"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色情書"
+            }
+          }
+        },
+        {
+          "text": "座鐘的記錄顯示，持有羊皮遺囑的那位比待在東廂臥室的那位提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "羊皮遺囑"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "東廂臥室"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "對照座鐘，殷律師比翟女爵更早現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "殷律師"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "翟女爵"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "座鐘的記錄顯示，白管家比翟女爵提前了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "白管家"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "翟女爵"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "白管家比賀伯爵早了2個時段離開。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "白管家"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "賀伯爵"
+            },
+            "steps": 2
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "殷律師",
+            "翟女爵",
+            "白管家",
+            "賀伯爵"
+          ],
+          "times": [
+            "黃昏五時",
+            "晚餐八時",
+            "九時三刻",
+            "凌晨兩時"
+          ],
+          "locations": [
+            "東廂臥室",
+            "鐘樓",
+            "酒窖",
+            "玫瑰花園"
+          ],
+          "items": [
+            "翡翠戒指",
+            "褪色情書",
+            "獵槍",
+            "羊皮遺囑"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6Iuaut+W+i+W4qyIsInRpbWVzIjoi6buD5piP5LqU5pmCIiwibG9jYXRpb25zIjoi546r55Gw6Iqx5ZySIiwiaXRlbXMiOiLnvornmq7pgbrlm5EifSx7InBlcnNvbnMiOiLnv5/lpbPniLUiLCJ0aW1lcyI6IuS5neaZguS4ieWIuyIsImxvY2F0aW9ucyI6IuadseW7guiHpeWupCIsIml0ZW1zIjoi57+h57+g5oiS5oyHIn0seyJwZXJzb25zIjoi55m9566h5a62IiwidGltZXMiOiLmmZrppJDlhavmmYIiLCJsb2NhdGlvbnMiOiLpkJjmqJMiLCJpdGVtcyI6IuikquiJsuaDheabuCJ9LHsicGVyc29ucyI6IuizgOS8r+eItSIsInRpbWVzIjoi5YeM5pmo5YWp5pmCIiwibG9jYXRpb25zIjoi6YWS56qWIiwiaXRlbXMiOiLnjbXmp40ifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「循著長廊的腳步聲，待在東廂臥室的那位與持有翡翠戒指的那位原是同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「座鐘的記錄顯示，白管家比翟女爵提前了1格。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——翟女爵的隨身物品，八成就是翡翠戒指。"
+      ],
+      "generator_seed": 44000917,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 8,
+        "clueCount": 9
+      }
+    },
+    {
+      "stage_id": 79,
+      "title": "歌劇院・第 79 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "首演之夜，帷幕落下時後台傳出驚呼，一位要角倒在化妝間。劇院經理把調查託付給你，觀眾席仍在鼓掌。",
+      "clues": [
+        {
+          "text": "別被燈光晃了眼，在開演七時現身的那位和待在後台化妝間的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "開演七時"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "後台化妝間"
+            }
+          }
+        },
+        {
+          "text": "持有斷弦小提琴的那位退場的時刻，早於待在道具倉庫的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "斷弦小提琴"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "道具倉庫"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "別被燈光晃了眼，待在正廳前排的那位和持有老懷錶的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "locations",
+              "val": "正廳前排"
+            },
+            "b": {
+              "cat": "items",
+              "val": "老懷錶"
+            }
+          }
+        },
+        {
+          "text": "別被燈光晃了眼，待在後台化妝間的那位和持有老懷錶的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "locations",
+              "val": "後台化妝間"
+            },
+            "b": {
+              "cat": "items",
+              "val": "老懷錶"
+            }
+          }
+        },
+        {
+          "text": "按後台時序，待在道具倉庫的那位比持有安眠藥瓶的那位更早現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "道具倉庫"
+            },
+            "b": {
+              "cat": "items",
+              "val": "安眠藥瓶"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "別被燈光晃了眼，待在正廳前排的那位和持有匿名信的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "locations",
+              "val": "正廳前排"
+            },
+            "b": {
+              "cat": "items",
+              "val": "匿名信"
+            }
+          }
+        },
+        {
+          "text": "順著地板上的粉末，在謝幕十一時現身的那位與待在正廳前排的那位指向同一人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "謝幕十一時"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "正廳前排"
+            }
+          }
+        },
+        {
+          "text": "後台時序顯示，羅首席比金伶人提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "羅首席"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "金伶人"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "駱經理退場的時刻，早於羅首席。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "駱經理"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "羅首席"
+            },
+            "steps": null
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "金伶人",
+            "譚樂評",
+            "駱經理",
+            "羅首席"
+          ],
+          "times": [
+            "開演七時",
+            "九時半",
+            "謝幕十一時",
+            "午夜零時"
+          ],
+          "locations": [
+            "樂池",
+            "後台化妝間",
+            "正廳前排",
+            "道具倉庫"
+          ],
+          "items": [
+            "匿名信",
+            "斷弦小提琴",
+            "安眠藥瓶",
+            "老懷錶"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IumHkeS8tuS6uiIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi5b6M5Y+w5YyW5aad6ZaTIiwiaXRlbXMiOiLljL/lkI3kv6EifSx7InBlcnNvbnMiOiLorZrmqILoqZUiLCJ0aW1lcyI6IuisneW5leWNgeS4gOaZgiIsImxvY2F0aW9ucyI6Iuato+W7s+WJjeaOkiIsIml0ZW1zIjoi5a6J55yg6Jel55O2In0seyJwZXJzb25zIjoi6aex57aT55CGIiwidGltZXMiOiLplovmvJTkuIPmmYIiLCJsb2NhdGlvbnMiOiLmqILmsaAiLCJpdGVtcyI6IuaWt+W8puWwj+aPkOeQtCJ9LHsicGVyc29ucyI6Iue+hemmluW4rSIsInRpbWVzIjoi5Lmd5pmC5Y2KIiwibG9jYXRpb25zIjoi6YGT5YW35YCJ5bqrIiwiaXRlbXMiOiLogIHmh7fpjLYifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「順著地板上的粉末，在謝幕十一時現身的那位與待在正廳前排的那位指向同一人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「別被燈光晃了眼，在開演七時現身的那位和待在後台化妝間的那位是兩個不同的人。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——金伶人的所在，八成就是後台化妝間。"
+      ],
+      "generator_seed": 44001019,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 6,
+        "clueCount": 9
+      }
+    },
+    {
+      "stage_id": 80,
+      "title": "歌劇院・第 80 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "首演之夜，帷幕落下時後台傳出驚呼，一位要角倒在化妝間。劇院經理把調查託付給你，觀眾席仍在鼓掌。",
+      "clues": [
+        {
+          "text": "持有匿名信的那位退場的時刻，早於持有斷弦小提琴的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "匿名信"
+            },
+            "b": {
+              "cat": "items",
+              "val": "斷弦小提琴"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "後台時序顯示，持有紅絲絨手套的那位比持有安眠藥瓶的那位提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "紅絲絨手套"
+            },
+            "b": {
+              "cat": "items",
+              "val": "安眠藥瓶"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "持有紅絲絨手套的那位退場的時刻，早於待在二樓包廂的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "紅絲絨手套"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "二樓包廂"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "待在道具倉庫的那位比持有安眠藥瓶的那位早了3個時段退場。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "道具倉庫"
+            },
+            "b": {
+              "cat": "items",
+              "val": "安眠藥瓶"
+            },
+            "steps": 3
+          }
+        },
+        {
+          "text": "別被燈光晃了眼，在終場十時現身的那位和待在後台化妝間的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "終場十時"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "後台化妝間"
+            }
+          }
+        },
+        {
+          "text": "別被燈光晃了眼，在終場十時現身的那位和待在二樓包廂的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "終場十時"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "二樓包廂"
+            }
+          }
+        },
+        {
+          "text": "姚舞者退場的時刻，早於駱經理。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "姚舞者"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "駱經理"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "後台時序顯示，金伶人比姚舞者提前了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "金伶人"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "姚舞者"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "賈指揮退場的時刻，早於金伶人。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "賈指揮"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "金伶人"
+            },
+            "steps": null
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "金伶人",
+            "駱經理",
+            "賈指揮",
+            "姚舞者"
+          ],
+          "times": [
+            "開演七時",
+            "九時半",
+            "終場十時",
+            "謝幕十一時"
+          ],
+          "locations": [
+            "道具倉庫",
+            "二樓包廂",
+            "後台化妝間",
+            "頂樓機關房"
+          ],
+          "items": [
+            "匿名信",
+            "紅絲絨手套",
+            "斷弦小提琴",
+            "安眠藥瓶"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IumHkeS8tuS6uiIsInRpbWVzIjoi5Lmd5pmC5Y2KIiwibG9jYXRpb25zIjoi5b6M5Y+w5YyW5aad6ZaTIiwiaXRlbXMiOiLntIXntbLntajmiYvlpZcifSx7InBlcnNvbnMiOiLpp7HntpPnkIYiLCJ0aW1lcyI6IuisneW5leWNgeS4gOaZgiIsImxvY2F0aW9ucyI6IuS6jOaok+WMheW7giIsIml0ZW1zIjoi5a6J55yg6Jel55O2In0seyJwZXJzb25zIjoi6LOI5oyH5o+uIiwidGltZXMiOiLplovmvJTkuIPmmYIiLCJsb2NhdGlvbnMiOiLpgZPlhbflgInluqsiLCJpdGVtcyI6IuWMv+WQjeS/oSJ9LHsicGVyc29ucyI6IuWnmuiInuiAhSIsInRpbWVzIjoi57WC5aC05Y2B5pmCIiwibG9jYXRpb25zIjoi6aCC5qiT5qmf6Zec5oi/IiwiaXRlbXMiOiLmlrflvKblsI/mj5DnkLQifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「持有匿名信的那位退場的時刻，早於持有斷弦小提琴的那位。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「待在道具倉庫的那位比持有安眠藥瓶的那位早了3個時段退場。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——姚舞者的隨身物品，八成就是斷弦小提琴。"
+      ],
+      "generator_seed": 44001121,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 5,
+        "clueCount": 9
+      }
+    },
+    {
+      "stage_id": 81,
+      "title": "午夜快車・第 81 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "汽笛長鳴的深夜，一樁竊案驚動了整列快車。乘客各執一詞，唯有交叉比對時間、車廂與隨身之物，才能揪出說謊的那一位。",
+      "clues": [
+        {
+          "text": "待在司機室的那位，正是持有褪色車票的那位——這兩條線索指向同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "司機室"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色車票"
+            }
+          }
+        },
+        {
+          "text": "在22:30現身的那位與待在觀景車廂的那位絕非同一人，兩人的行蹤兜不攏。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "22:30"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "觀景車廂"
+            }
+          }
+        },
+        {
+          "text": "麥小姐比葛神父整整早了1個時段現身。",
           "cond": {
             "op": "before",
             "a": {
@@ -120,9 +1837,54 @@
             },
             "b": {
               "cat": "persons",
-              "val": "莫伯爵夫人"
+              "val": "葛神父"
             },
-            "steps": null
+            "steps": 1
+          }
+        },
+        {
+          "text": "待在餐車的那位比待在司機室的那位整整早了2個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "餐車"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "司機室"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "對照時刻表，持有鍍金打火機的那位的行蹤比持有皮質手套的那位早了3格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            },
+            "b": {
+              "cat": "items",
+              "val": "皮質手套"
+            },
+            "steps": 3
+          }
+        },
+        {
+          "text": "包商人比費醫生整整早了3個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "費醫生"
+            },
+            "steps": 3
           }
         }
       ],
@@ -141,52 +1903,82 @@
           "persons": [
             "包商人",
             "麥小姐",
-            "葛神父",
-            "莫伯爵夫人"
+            "費醫生",
+            "葛神父"
           ],
           "times": [
             "21:00",
-            "21:45",
-            "23:15",
-            "午夜零時"
+            "22:30",
+            "午夜零時",
+            "01:20"
           ],
           "locations": [
-            "吸菸室",
-            "餐車",
+            "觀景車廂",
             "頭等臥舖",
+            "餐車",
             "司機室"
           ],
           "items": [
-            "銀懷錶",
             "褪色車票",
+            "鍍金打火機",
             "皮質手套",
-            "鍍金打火機"
+            "絲質圍巾"
           ]
         }
       },
       "grid_mode": "full",
-      "answers_b64": "W3sicGVyc29ucyI6IuWMheWVhuS6uiIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi6aCt562J6Iel6IiWIiwiaXRlbXMiOiLnmq7os6rmiYvlpZcifSx7InBlcnNvbnMiOiLpuqXlsI/lp5AiLCJ0aW1lcyI6IjIxOjAwIiwibG9jYXRpb25zIjoi5ZC46I+45a6kIiwiaXRlbXMiOiLopKroibLou4rnpagifSx7InBlcnNvbnMiOiLokZvnpZ7niLYiLCJ0aW1lcyI6IjIzOjE1IiwibG9jYXRpb25zIjoi5Y+45qmf5a6kIiwiaXRlbXMiOiLpjY3ph5HmiZPngavmqZ8ifSx7InBlcnNvbnMiOiLojqvkvK/niLXlpKvkuroiLCJ0aW1lcyI6IjIxOjQ1IiwibG9jYXRpb25zIjoi6aSQ6LuKIiwiaXRlbXMiOiLpioDmh7fpjLYifV0=",
+      "answers_b64": "W3sicGVyc29ucyI6IuWMheWVhuS6uiIsInRpbWVzIjoiMjE6MDAiLCJsb2NhdGlvbnMiOiLppJDou4oiLCJpdGVtcyI6IumNjemHkeaJk+eBq+apnyJ9LHsicGVyc29ucyI6Ium6peWwj+WnkCIsInRpbWVzIjoiMjI6MzAiLCJsb2NhdGlvbnMiOiLpoK3nrYnoh6XoiJYiLCJpdGVtcyI6Iue1suizquWcjeW3viJ9LHsicGVyc29ucyI6Iuiyu+mGq+eUnyIsInRpbWVzIjoiMDE6MjAiLCJsb2NhdGlvbnMiOiLop4Dmma/ou4rlu4IiLCJpdGVtcyI6IuearuizquaJi+WllyJ9LHsicGVyc29ucyI6IuiRm+elnueItiIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi5Y+45qmf5a6kIiwiaXRlbXMiOiLopKroibLou4rnpagifV0=",
       "hints": [
-        "偵探筆記其一：從最直接的一條口供切入——「車廂裡的耳語透露：在21:45現身的那位和持有銀懷錶的那位其實是同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
-        "偵探筆記其二：接著別急著猜。把「麥小姐離開視線的時間，明顯早於莫伯爵夫人。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
-        "偵探筆記其三：若仍卡著，我幾乎替你說破了——葛神父的所在，八成就是司機室。"
+        "偵探筆記其一：從最直接的一條口供切入——「待在司機室的那位，正是持有褪色車票的那位——這兩條線索指向同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「對照時刻表，持有鍍金打火機的那位的行蹤比持有皮質手套的那位早了3格。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——麥小姐的所在，八成就是頭等臥舖。"
       ],
-      "generator_seed": 42000197,
+      "generator_seed": 44001223,
       "solver_report": {
         "solutions": 1,
-        "solvedByPropagationOnly": false,
-        "propagationRounds": 4,
-        "clueCount": 8
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 5,
+        "clueCount": 6
       }
     },
     {
-      "stage_id": 72,
-      "title": "歌劇院・第 72 號懸案（特聘神探）",
+      "stage_id": 82,
+      "title": "歌劇院・第 82 號懸案（特聘神探）",
       "difficulty": "hard",
-      "description": "首演之夜，帷幕落下時後台傳出驚呼，一位要角倒在化妝間。劇院經理把調查託付給你，觀眾席仍在鼓掌。",
+      "description": "一件無價的舞台珍品在幕間消失。樂手、演員與工作人員各有說法，唯有理清每個時段每個人的位置才能揭幕。",
       "clues": [
         {
-          "text": "後台時序顯示，持有匿名信的那位比持有紅絲絨手套的那位提前了1格。",
+          "text": "持有匿名信的那位退場的時刻，早於待在二樓包廂的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "匿名信"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "二樓包廂"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "後台時序顯示，持有匿名信的那位比待在後台化妝間的那位提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "items",
+              "val": "匿名信"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "後台化妝間"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "持有匿名信的那位比持有紅絲絨手套的那位早了2個時段退場。",
           "cond": {
             "op": "before",
             "a": {
@@ -197,94 +1989,402 @@
               "cat": "items",
               "val": "紅絲絨手套"
             },
-            "steps": 1
+            "steps": 2
           }
         },
         {
-          "text": "後台時序顯示，金伶人比羅首席提前了1格。",
+          "text": "待在頂樓機關房的那位比持有紅絲絨手套的那位早了1個時段退場。",
           "cond": {
             "op": "before",
             "a": {
-              "cat": "persons",
-              "val": "金伶人"
-            },
-            "b": {
-              "cat": "persons",
-              "val": "羅首席"
-            },
-            "steps": 1
-          }
-        },
-        {
-          "text": "按後台時序，駱經理比賈指揮更早現身。",
-          "cond": {
-            "op": "before",
-            "a": {
-              "cat": "persons",
-              "val": "駱經理"
-            },
-            "b": {
-              "cat": "persons",
-              "val": "賈指揮"
-            },
-            "steps": null
-          }
-        },
-        {
-          "text": "持有老懷錶的那位退場的時刻，早於待在頂樓機關房的那位。",
-          "cond": {
-            "op": "before",
-            "a": {
-              "cat": "items",
-              "val": "老懷錶"
-            },
-            "b": {
               "cat": "locations",
               "val": "頂樓機關房"
             },
+            "b": {
+              "cat": "items",
+              "val": "紅絲絨手套"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "後台時序顯示，姚舞者比譚樂評提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "姚舞者"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "譚樂評"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "按後台時序，譚樂評比金伶人更早現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "譚樂評"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "金伶人"
+            },
             "steps": null
           }
         },
         {
-          "text": "順著地板上的粉末，在開演七時現身的那位與待在樂池的那位指向同一人。",
+          "text": "待在後台化妝間的那位比持有鑲鑽面具的那位早了1個時段退場。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "後台化妝間"
+            },
+            "b": {
+              "cat": "items",
+              "val": "鑲鑽面具"
+            },
+            "steps": 1
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "駱經理",
+            "金伶人",
+            "譚樂評",
+            "姚舞者"
+          ],
+          "times": [
+            "開演七時",
+            "九時半",
+            "終場十時",
+            "謝幕十一時"
+          ],
+          "locations": [
+            "頂樓機關房",
+            "後台化妝間",
+            "道具倉庫",
+            "二樓包廂"
+          ],
+          "items": [
+            "鑲鑽面具",
+            "匿名信",
+            "紅絲絨手套",
+            "安眠藥瓶"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6Iumnsee2k+eQhiIsInRpbWVzIjoi5Lmd5pmC5Y2KIiwibG9jYXRpb25zIjoi6aCC5qiT5qmf6Zec5oi/IiwiaXRlbXMiOiLlronnnKDol6Xnk7YifSx7InBlcnNvbnMiOiLph5HkvLbkuroiLCJ0aW1lcyI6IuisneW5leWNgeS4gOaZgiIsImxvY2F0aW9ucyI6IuS6jOaok+WMheW7giIsIml0ZW1zIjoi6ZGy6ZG96Z2i5YW3In0seyJwZXJzb25zIjoi6K2a5qiC6KmVIiwidGltZXMiOiLntYLloLTljYHmmYIiLCJsb2NhdGlvbnMiOiLlvozlj7DljJblpp3plpMiLCJpdGVtcyI6Iue0hee1sue1qOaJi+WllyJ9LHsicGVyc29ucyI6IuWnmuiInuiAhSIsInRpbWVzIjoi6ZaL5ryU5LiD5pmCIiwibG9jYXRpb25zIjoi6YGT5YW35YCJ5bqrIiwiaXRlbXMiOiLljL/lkI3kv6EifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「持有匿名信的那位退場的時刻，早於待在二樓包廂的那位。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「待在頂樓機關房的那位比持有紅絲絨手套的那位早了1個時段退場。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——譚樂評的所在，八成就是後台化妝間。"
+      ],
+      "generator_seed": 44001325,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 5,
+        "clueCount": 7
+      }
+    },
+    {
+      "stage_id": 83,
+      "title": "古堡宅邸・第 83 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "風雨交加的夜晚，古堡主人被發現倒在書房，賓客受困於這座與世隔絕的宅邸。你必須在黎明前找出真凶。",
+      "clues": [
+        {
+          "text": "循著長廊的腳步聲，在六時半現身的那位與持有褪色情書的那位原是同一個人。",
           "cond": {
             "op": "link",
             "a": {
               "cat": "times",
-              "val": "開演七時"
+              "val": "六時半"
             },
             "b": {
-              "cat": "locations",
-              "val": "樂池"
+              "cat": "items",
+              "val": "褪色情書"
             }
           }
         },
         {
-          "text": "持有斷弦小提琴的那位比待在正廳前排的那位早了3個時段退場。",
+          "text": "循著長廊的腳步聲，待在玫瑰花園的那位與持有獵槍的那位原是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "玫瑰花園"
+            },
+            "b": {
+              "cat": "items",
+              "val": "獵槍"
+            }
+          }
+        },
+        {
+          "text": "座鐘的記錄顯示，待在鐘樓的那位比持有翡翠戒指的那位提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "鐘樓"
+            },
+            "b": {
+              "cat": "items",
+              "val": "翡翠戒指"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "待在酒窖的那位，恰恰就是持有褪色情書的那位，兩者實為一人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "locations",
+              "val": "酒窖"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色情書"
+            }
+          }
+        },
+        {
+          "text": "座鐘的記錄顯示，殷律師比龐園丁提前了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "殷律師"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "龐園丁"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "座鐘的記錄顯示，龐園丁比翟女爵提前了2格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "龐園丁"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "翟女爵"
+            },
+            "steps": 2
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "柯醫師",
+            "殷律師",
+            "龐園丁",
+            "翟女爵"
+          ],
+          "times": [
+            "黃昏五時",
+            "六時半",
+            "九時三刻",
+            "凌晨兩時"
+          ],
+          "locations": [
+            "酒窖",
+            "玫瑰花園",
+            "宴會長廳",
+            "鐘樓"
+          ],
+          "items": [
+            "銀燭台",
+            "翡翠戒指",
+            "獵槍",
+            "褪色情書"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6Iuafr+mGq+W4qyIsInRpbWVzIjoi5Lmd5pmC5LiJ5Yi7IiwibG9jYXRpb25zIjoi5a605pyD6ZW35buzIiwiaXRlbXMiOiLnv6Hnv6DmiJLmjIcifSx7InBlcnNvbnMiOiLmrrflvovluKsiLCJ0aW1lcyI6Ium7g+aYj+S6lOaZgiIsImxvY2F0aW9ucyI6IumQmOaokyIsIml0ZW1zIjoi6YqA54et5Y+wIn0seyJwZXJzb25zIjoi6b6Q5ZyS5LiBIiwidGltZXMiOiLlha3mmYLljYoiLCJsb2NhdGlvbnMiOiLphZLnqpYiLCJpdGVtcyI6IuikquiJsuaDheabuCJ9LHsicGVyc29ucyI6Iue/n+Wls+eItSIsInRpbWVzIjoi5YeM5pmo5YWp5pmCIiwibG9jYXRpb25zIjoi546r55Gw6Iqx5ZySIiwiaXRlbXMiOiLnjbXmp40ifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「待在酒窖的那位，恰恰就是持有褪色情書的那位，兩者實為一人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「座鐘的記錄顯示，待在鐘樓的那位比持有翡翠戒指的那位提前了2格。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——柯醫師的所在，八成就是宴會長廳。"
+      ],
+      "generator_seed": 44001427,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 6,
+        "clueCount": 6
+      }
+    },
+    {
+      "stage_id": 84,
+      "title": "午夜快車・第 84 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "汽笛長鳴的深夜，一樁竊案驚動了整列快車。乘客各執一詞，唯有交叉比對時間、車廂與隨身之物，才能揪出說謊的那一位。",
+      "clues": [
+        {
+          "text": "車廂裡的耳語透露：在23:15現身的那位和持有皮質手套的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "23:15"
+            },
+            "b": {
+              "cat": "items",
+              "val": "皮質手套"
+            }
+          }
+        },
+        {
+          "text": "在23:15現身的那位，正是待在司機室的那位——這兩條線索指向同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "23:15"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "司機室"
+            }
+          }
+        },
+        {
+          "text": "車廂裡的耳語透露：在21:45現身的那位和待在餐車的那位其實是同一個人。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "times",
+              "val": "21:45"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "餐車"
+            }
+          }
+        },
+        {
+          "text": "持有褪色車票的那位離開視線的時間，明顯早於持有旅行日記的那位。",
           "cond": {
             "op": "before",
             "a": {
               "cat": "items",
-              "val": "斷弦小提琴"
+              "val": "褪色車票"
             },
             "b": {
-              "cat": "locations",
-              "val": "正廳前排"
+              "cat": "items",
+              "val": "旅行日記"
             },
-            "steps": 3
+            "steps": null
           }
         },
         {
-          "text": "金伶人退場的時刻，早於駱經理。",
+          "text": "對照時刻表，韓上校的行蹤比包商人早了1格。",
           "cond": {
             "op": "before",
             "a": {
               "cat": "persons",
-              "val": "金伶人"
+              "val": "韓上校"
             },
             "b": {
               "cat": "persons",
-              "val": "駱經理"
+              "val": "包商人"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "別被誤導了，在01:20現身的那位和待在吸菸室的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "01:20"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "吸菸室"
+            }
+          }
+        },
+        {
+          "text": "在01:20現身的那位與持有旅行日記的那位絕非同一人，兩人的行蹤兜不攏。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "01:20"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        },
+        {
+          "text": "韓上校離開視線的時間，明顯早於莫伯爵夫人。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "韓上校"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "在時刻表上，麥小姐的身影比韓上校更早出現。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "韓上校"
             },
             "steps": null
           }
@@ -303,44 +2403,221 @@
         },
         "headers": {
           "persons": [
-            "羅首席",
-            "金伶人",
-            "駱經理",
-            "賈指揮"
+            "韓上校",
+            "麥小姐",
+            "莫伯爵夫人",
+            "包商人"
           ],
           "times": [
-            "開演七時",
-            "幕間八時",
-            "九時半",
-            "謝幕十一時"
+            "21:45",
+            "23:15",
+            "午夜零時",
+            "01:20"
           ],
           "locations": [
-            "正廳前排",
-            "道具倉庫",
-            "頂樓機關房",
-            "樂池"
+            "行李車廂",
+            "司機室",
+            "餐車",
+            "吸菸室"
           ],
           "items": [
-            "紅絲絨手套",
-            "斷弦小提琴",
-            "匿名信",
-            "老懷錶"
+            "皮質手套",
+            "旅行日記",
+            "褪色車票",
+            "鍍金打火機"
           ]
         }
       },
       "grid_mode": "full",
-      "answers_b64": "W3sicGVyc29ucyI6Iue+hemmluW4rSIsInRpbWVzIjoi5bmV6ZaT5YWr5pmCIiwibG9jYXRpb25zIjoi6YGT5YW35YCJ5bqrIiwiaXRlbXMiOiLogIHmh7fpjLYifSx7InBlcnNvbnMiOiLph5HkvLbkuroiLCJ0aW1lcyI6IumWi+a8lOS4g+aZgiIsImxvY2F0aW9ucyI6IuaoguaxoCIsIml0ZW1zIjoi5pa35bym5bCP5o+Q55C0In0seyJwZXJzb25zIjoi6aex57aT55CGIiwidGltZXMiOiLkuZ3mmYLljYoiLCJsb2NhdGlvbnMiOiLpoILmqJPmqZ/pl5zmiL8iLCJpdGVtcyI6IuWMv+WQjeS/oSJ9LHsicGVyc29ucyI6IuiziOaMh+aPriIsInRpbWVzIjoi6Kyd5bmV5Y2B5LiA5pmCIiwibG9jYXRpb25zIjoi5q2j5buz5YmN5o6SIiwiaXRlbXMiOiLntIXntbLntajmiYvlpZcifV0=",
+      "answers_b64": "W3sicGVyc29ucyI6Iumfk+S4iuagoSIsInRpbWVzIjoiMjM6MTUiLCJsb2NhdGlvbnMiOiLlj7jmqZ/lrqQiLCJpdGVtcyI6IuearuizquaJi+WllyJ9LHsicGVyc29ucyI6Ium6peWwj+WnkCIsInRpbWVzIjoiMjE6NDUiLCJsb2NhdGlvbnMiOiLppJDou4oiLCJpdGVtcyI6IuikquiJsui7iuelqCJ9LHsicGVyc29ucyI6IuiOq+S8r+eIteWkq+S6uiIsInRpbWVzIjoiMDE6MjAiLCJsb2NhdGlvbnMiOiLooYzmnY7ou4rlu4IiLCJpdGVtcyI6IumNjemHkeaJk+eBq+apnyJ9LHsicGVyc29ucyI6IuWMheWVhuS6uiIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi5ZC46I+45a6kIiwiaXRlbXMiOiLml4XooYzml6XoqJgifV0=",
       "hints": [
-        "偵探筆記其一：從最直接的一條口供切入——「順著地板上的粉末，在開演七時現身的那位與待在樂池的那位指向同一人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
-        "偵探筆記其二：接著別急著猜。把「按後台時序，駱經理比賈指揮更早現身。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
-        "偵探筆記其三：若仍卡著，我幾乎替你說破了——駱經理的隨身物品，八成就是匿名信。"
+        "偵探筆記其一：從最直接的一條口供切入——「車廂裡的耳語透露：在23:15現身的那位和持有皮質手套的那位其實是同一個人。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「別被誤導了，在01:20現身的那位和待在吸菸室的那位是兩個不同的人。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——包商人的時段，八成就是午夜零時。"
       ],
-      "generator_seed": 42000299,
+      "generator_seed": 44001529,
       "solver_report": {
         "solutions": 1,
         "solvedByPropagationOnly": true,
-        "propagationRounds": 5,
-        "clueCount": 7
+        "propagationRounds": 6,
+        "clueCount": 9
+      }
+    },
+    {
+      "stage_id": 85,
+      "title": "午夜快車・第 85 號懸案（特聘神探）",
+      "difficulty": "hard",
+      "description": "午夜快車在暴風雪中停駛，頭等車廂裡一名旅客再也沒有醒來。列車長把所有人的口供交到你手上——真相就藏在這班車的每一節車廂之間。",
+      "clues": [
+        {
+          "text": "待在餐車的那位與持有旅行日記的那位絕非同一人，兩人的行蹤兜不攏。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "locations",
+              "val": "餐車"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        },
+        {
+          "text": "待在司機室的那位比待在觀景車廂的那位整整早了2個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "司機室"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "觀景車廂"
+            },
+            "steps": 2
+          }
+        },
+        {
+          "text": "待在觀景車廂的那位離開視線的時間，明顯早於待在頭等臥舖的那位。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "觀景車廂"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            },
+            "steps": null
+          }
+        },
+        {
+          "text": "別被誤導了，待在餐車的那位和持有褪色車票的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "locations",
+              "val": "餐車"
+            },
+            "b": {
+              "cat": "items",
+              "val": "褪色車票"
+            }
+          }
+        },
+        {
+          "text": "別被誤導了，在21:00現身的那位和持有旅行日記的那位是兩個不同的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "times",
+              "val": "21:00"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        },
+        {
+          "text": "對照時刻表，待在觀景車廂的那位的行蹤比持有鍍金打火機的那位早了1格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "locations",
+              "val": "觀景車廂"
+            },
+            "b": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "莫伯爵夫人比包商人整整早了1個時段現身。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "steps": 1
+          }
+        },
+        {
+          "text": "對照時刻表，葛神父的行蹤比包商人早了3格。",
+          "cond": {
+            "op": "before",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "steps": 3
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 4,
+          "elementCount": 4,
+          "categories": [
+            "persons",
+            "times",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "莫伯爵夫人",
+            "包商人",
+            "麥小姐",
+            "葛神父"
+          ],
+          "times": [
+            "21:00",
+            "21:45",
+            "午夜零時",
+            "01:20"
+          ],
+          "locations": [
+            "頭等臥舖",
+            "司機室",
+            "觀景車廂",
+            "餐車"
+          ],
+          "items": [
+            "褪色車票",
+            "旅行日記",
+            "皮質手套",
+            "鍍金打火機"
+          ]
+        }
+      },
+      "grid_mode": "full",
+      "answers_b64": "W3sicGVyc29ucyI6IuiOq+S8r+eIteWkq+S6uiIsInRpbWVzIjoi5Y2I5aSc6Zu25pmCIiwibG9jYXRpb25zIjoi6KeA5pmv6LuK5buCIiwiaXRlbXMiOiLml4XooYzml6XoqJgifSx7InBlcnNvbnMiOiLljIXllYbkuroiLCJ0aW1lcyI6IjAxOjIwIiwibG9jYXRpb25zIjoi6aCt562J6Iel6IiWIiwiaXRlbXMiOiLpjY3ph5HmiZPngavmqZ8ifSx7InBlcnNvbnMiOiLpuqXlsI/lp5AiLCJ0aW1lcyI6IjIxOjQ1IiwibG9jYXRpb25zIjoi6aSQ6LuKIiwiaXRlbXMiOiLnmq7os6rmiYvlpZcifSx7InBlcnNvbnMiOiLokZvnpZ7niLYiLCJ0aW1lcyI6IjIxOjAwIiwibG9jYXRpb25zIjoi5Y+45qmf5a6kIiwiaXRlbXMiOiLopKroibLou4rnpagifV0=",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「待在餐車的那位與持有旅行日記的那位絕非同一人，兩人的行蹤兜不攏。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「對照時刻表，葛神父的行蹤比包商人早了3格。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——包商人的時段，八成就是01:20。"
+      ],
+      "generator_seed": 44001631,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 6,
+        "clueCount": 8
       }
     }
   ]

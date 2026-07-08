@@ -11,16 +11,37 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useUiStore } from '../stores/ui'
 import { useCatalogStore } from '../stores/catalog'
 import { useProgressStore } from '../stores/progress'
+import { useCardsStore } from '../stores/cards'
 import { useMatrix, isDerivedCellValue } from '../composables/useMatrix'
 import { validateStage } from '../logic/validator'
 import MatrixBoard from '../components/MatrixBoard.vue'
 import MascotPuzzled from '../components/MascotPuzzled.vue'
 import MascotPoint from '../components/MascotPoint.vue'
 import MascotCheer from '../components/MascotCheer.vue'
+import CaseCard from '../components/CaseCard.vue'
 
 const ui = useUiStore()
 const catalog = useCatalogStore()
 const progress = useProgressStore()
+const cardsStore = useCardsStore()
+
+// 卡片系統：Sprint 5 已經留好 `noir:stage-cleared` 事件與 buildClearedPayload() 的
+// detail 形狀，Sprint 6 於此直接呼叫 cards store 發卡（不再另外掛事件監聽器）。
+// issuedCards 為本次過關發出的卡片（結案卡 -> [毅力卡] -> [里程碑卡...]），
+// cardCursor 為目前顯示到第幾張（0-based）。
+const issuedCards = ref([])
+const cardCursor = ref(0)
+const currentCard = computed(() => issuedCards.value[cardCursor.value] ?? null)
+const hasMoreCards = computed(() => cardCursor.value < issuedCards.value.length - 1)
+
+function nextCard() {
+  if (hasMoreCards.value) cardCursor.value += 1
+}
+
+onMounted(() => {
+  // 卡池預先載入，過關當下才不必等 fetch（離線亦已由 PWA precache）。
+  cardsStore.loadPool().catch(() => {})
+})
 
 const stage = ref(null)
 const loading = ref(false)
@@ -76,6 +97,8 @@ watch(
     hintDialogText.value = ''
     contradictionCursor = 0
     wrongCursor = 0
+    issuedCards.value = []
+    cardCursor.value = 0
     const saved = id != null ? progress.stage_states?.[String(id)] : null
     wrongSubmits.value = saved?.wrong_submits ?? 0
     hintsRevealed.value = saved?.hints_used ?? 0
@@ -243,7 +266,7 @@ function submitInference() {
   }
 }
 
-function handleSolved() {
+async function handleSolved() {
   const st = stage.value
   matrix.pauseTimer()
   const payload = buildClearedPayload()
@@ -255,13 +278,21 @@ function handleSolved() {
   if (payload.stageOrdinal != null) stats.stageOrdinal = payload.stageOrdinal
   progress.markStageCleared(st.stage_id, st.difficulty, stats)
 
-  // TODO(Sprint 6 卡片系統)：卡片 store／發卡引擎上線後，於此處呼叫 cards store
-  // 發放結案卡（並依 payload.wasStruggle 追加毅力卡），此處先以 DOM 事件留好介接點，
-  // Sprint 6 只需新增一個 'noir:stage-cleared' listener 或改為直接呼叫 store，
-  // 不必改動 StageView。過關事件資料形狀見 buildClearedPayload()。
+  // 過關事件仍保留 DOM 事件（見 Sprint 5 DEVLOG「給 Sprint 6」介接說明），
+  // 供未來若有其他模組（例如成就統計）想訂閱，不必再改 StageView。
   window.dispatchEvent(new CustomEvent('noir:stage-cleared', { detail: payload }))
 
   feedback.value = { type: 'solved' }
+  issuedCards.value = []
+  cardCursor.value = 0
+  try {
+    // 依 payload 發卡：結案卡必發、wasStruggle 追加毅力卡、達門檻追加里程碑卡
+    // （5.2 節），細節見 src/stores/cards.js issueCards()。
+    issuedCards.value = await cardsStore.issueCards(payload)
+  } catch (err) {
+    // 離線且卡池尚未快取到：靜默略過，畫面走下方無卡片的簡易結案版面
+    issuedCards.value = []
+  }
 }
 
 function dismissPuzzled() {
@@ -508,41 +539,86 @@ function confirmReset() {
       </div>
     </div>
 
-    <!-- 過關結案畫面：MascotCheer + 返回/下一關（正式卡片系統 Sprint 6 接手） -->
+    <!-- 過關結案畫面：翻牌卡片逐張展示（結案卡必得，另視情況追加毅力卡／里程碑卡），
+         全部看完後才出現下一關／返回按鈕列（見 GAME_PLAN_V2.md 第 5 章）。 -->
     <div
       v-if="feedback && feedback.type === 'solved'"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-noir-abyss/90 px-4"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-noir-abyss/90 px-4 py-8 overflow-y-auto"
     >
-      <div class="max-w-sm w-full rounded-lg border border-noir-accent/60 bg-noir-gridBg p-6 flex flex-col items-center gap-4">
-        <MascotCheer class="w-32 h-32" />
-        <h3 class="font-story text-2xl text-noir-accent tracking-widest">結案！</h3>
-        <p class="font-interface text-sm text-noir-paper/85 text-center leading-relaxed">
-          {{ stage?.title }} 已偵破。偵辦時間 {{ elapsedLabel }}。
-        </p>
-        <div class="flex flex-wrap gap-3 justify-center pt-1">
-          <button
-            v-if="nextStageId != null"
-            type="button"
-            class="font-interface bg-noir-accent text-noir-bg font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity"
-            @click="goNextStage"
-          >
-            下一份卷宗
-          </button>
-          <button
-            type="button"
-            class="font-interface border border-noir-gridLine text-noir-paper px-5 py-2.5 rounded-lg hover:border-noir-accent transition-colors"
-            @click="backSelect"
-          >
-            返回卷宗架
-          </button>
-          <button
-            type="button"
-            class="font-interface text-noir-muted px-5 py-2.5 rounded-lg hover:text-noir-accent transition-colors"
-            @click="backHome"
-          >
-            返回事務所
-          </button>
-        </div>
+      <div class="max-w-sm w-full flex flex-col items-center gap-4">
+        <template v-if="currentCard">
+          <CaseCard :key="currentCard.card_id" :card="currentCard" />
+          <p v-if="issuedCards.length > 1" class="font-interface text-xs text-noir-muted">
+            第 {{ cardCursor + 1 }} / {{ issuedCards.length }} 張卡片
+          </p>
+          <div class="flex flex-wrap gap-3 justify-center pt-1">
+            <button
+              v-if="hasMoreCards"
+              type="button"
+              class="font-interface bg-noir-accent text-noir-bg font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity"
+              @click="nextCard"
+            >
+              下一張
+            </button>
+            <template v-else>
+              <button
+                v-if="nextStageId != null"
+                type="button"
+                class="font-interface bg-noir-accent text-noir-bg font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity"
+                @click="goNextStage"
+              >
+                下一份卷宗
+              </button>
+              <button
+                type="button"
+                class="font-interface border border-noir-gridLine text-noir-paper px-5 py-2.5 rounded-lg hover:border-noir-accent transition-colors"
+                @click="backSelect"
+              >
+                返回卷宗架
+              </button>
+              <button
+                type="button"
+                class="font-interface text-noir-muted px-5 py-2.5 rounded-lg hover:text-noir-accent transition-colors"
+                @click="backHome"
+              >
+                返回事務所
+              </button>
+            </template>
+          </div>
+        </template>
+
+        <!-- 卡池離線尚未快取到（極少數情況）的簡易後備版面，確保過關流程不被卡住 -->
+        <template v-else>
+          <MascotCheer class="w-32 h-32" />
+          <h3 class="font-story text-2xl text-noir-accent tracking-widest">結案！</h3>
+          <p class="font-interface text-sm text-noir-paper/85 text-center leading-relaxed">
+            {{ stage?.title }} 已偵破。偵辦時間 {{ elapsedLabel }}。
+          </p>
+          <div class="flex flex-wrap gap-3 justify-center pt-1">
+            <button
+              v-if="nextStageId != null"
+              type="button"
+              class="font-interface bg-noir-accent text-noir-bg font-semibold px-5 py-2.5 rounded-lg hover:opacity-90 transition-opacity"
+              @click="goNextStage"
+            >
+              下一份卷宗
+            </button>
+            <button
+              type="button"
+              class="font-interface border border-noir-gridLine text-noir-paper px-5 py-2.5 rounded-lg hover:border-noir-accent transition-colors"
+              @click="backSelect"
+            >
+              返回卷宗架
+            </button>
+            <button
+              type="button"
+              class="font-interface text-noir-muted px-5 py-2.5 rounded-lg hover:text-noir-accent transition-colors"
+              @click="backHome"
+            >
+              返回事務所
+            </button>
+          </div>
+        </template>
       </div>
     </div>
 

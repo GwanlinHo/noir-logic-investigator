@@ -1088,6 +1088,1108 @@
         "propagationRounds": 3,
         "clueCount": 4
       }
+    },
+    {
+      "stage_id": 21,
+      "title": "午夜快車・第 21 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "午夜快車在暴風雪中停駛，頭等車廂裡一名旅客再也沒有醒來。列車長把所有人的口供交到你手上——真相就藏在這班車的每一節車廂之間。",
+      "clues": [
+        {
+          "text": "列車長的證詞把麥小姐釘死了：案發時，{person}當時待在吸菸室。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "吸菸室"
+            }
+          }
+        },
+        {
+          "text": "無論如何，說麥小姐身上帶著旅行日記是講不通的，這條路可以劃掉。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        },
+        {
+          "text": "列車長的證詞把包商人釘死了：案發時，{person}身上帶著鍍金打火機。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "b": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            }
+          }
+        },
+        {
+          "text": "不必再懷疑，葛神父當時待在頭等臥舖，這一點證據確鑿。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "包商人",
+            "葛神父",
+            "麥小姐"
+          ],
+          "locations": [
+            "頭等臥舖",
+            "吸菸室",
+            "餐車"
+          ],
+          "items": [
+            "旅行日記",
+            "皮質手套",
+            "鍍金打火機"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IuWMheWVhuS6uiIsImxvY2F0aW9ucyI6IumkkOi7iiIsIml0ZW1zIjoi6Y2N6YeR5omT54Gr5qmfIn0seyJwZXJzb25zIjoi6JGb56We54i2IiwibG9jYXRpb25zIjoi6aCt562J6Iel6IiWIiwiaXRlbXMiOiLml4XooYzml6XoqJgifSx7InBlcnNvbnMiOiLpuqXlsI/lp5AiLCJsb2NhdGlvbnMiOiLlkLjoj7jlrqQiLCJpdGVtcyI6IuearuizquaJi+WllyJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「列車長的證詞把包商人釘死了：案發時，{person}身上帶著鍍金打火機。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「無論如何，說麥小姐身上帶著旅行日記是講不通的，這條路可以劃掉。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——葛神父的隨身物品，八成就是旅行日記。"
+      ],
+      "generator_seed": 42001157,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 4
+      }
+    },
+    {
+      "stage_id": 22,
+      "title": "濱海郵輪・第 22 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "海上無處可逃，一件貴重之物在午夜前不翼而飛。乘客的說詞像浪一樣起伏，唯有理清時間與艙房才能靠岸。",
+      "clues": [
+        {
+          "text": "侍者的回憶很篤定：郝船長身上帶著密封信封。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "items",
+              "val": "密封信封"
+            }
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——佟富商身上帶著珍珠項鍊。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "佟富商"
+            },
+            "b": {
+              "cat": "items",
+              "val": "珍珠項鍊"
+            }
+          }
+        },
+        {
+          "text": "可以放心排除：佟富商絕不是當時待在上層甲板的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "佟富商"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "上層甲板"
+            }
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——郝船長當時待在圖書沙龍。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "圖書沙龍"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "聶記者",
+            "佟富商",
+            "郝船長"
+          ],
+          "locations": [
+            "上層甲板",
+            "宴會廳",
+            "圖書沙龍"
+          ],
+          "items": [
+            "珍珠項鍊",
+            "密封信封",
+            "褪色照片"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IuiBtuiomOiAhSIsImxvY2F0aW9ucyI6IuS4iuWxpOeUsuadvyIsIml0ZW1zIjoi6KSq6Imy54Wn54mHIn0seyJwZXJzb25zIjoi5L2f5a+M5ZWGIiwibG9jYXRpb25zIjoi5a605pyD5buzIiwiaXRlbXMiOiLnj43nj6DpoIXpjYoifSx7InBlcnNvbnMiOiLpg53oiLnplbciLCJsb2NhdGlvbnMiOiLlnJbmm7jmspnpvo0iLCJpdGVtcyI6IuWvhuWwgeS/oeWwgSJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「這一點毋庸置疑——郝船長當時待在圖書沙龍。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「可以放心排除：佟富商絕不是當時待在上層甲板的人。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——聶記者的隨身物品，八成就是褪色照片。"
+      ],
+      "generator_seed": 42001259,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 4
+      }
+    },
+    {
+      "stage_id": 23,
+      "title": "古堡宅邸・第 23 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "風雨交加的夜晚，古堡主人被發現倒在書房，賓客受困於這座與世隔絕的宅邸。你必須在黎明前找出真凶。",
+      "clues": [
+        {
+          "text": "宅邸的訪客簿留了記錄，翟女爵當時待在東廂臥室。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "翟女爵"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "東廂臥室"
+            }
+          }
+        },
+        {
+          "text": "大可劃去這條線：龐園丁絕不是身上帶著銀燭台的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "龐園丁"
+            },
+            "b": {
+              "cat": "items",
+              "val": "銀燭台"
+            }
+          }
+        },
+        {
+          "text": "龐園丁當晚另有去處，並非當時待在宴會長廳的那位。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "龐園丁"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "宴會長廳"
+            }
+          }
+        },
+        {
+          "text": "大可劃去這條線：龐園丁絕不是身上帶著翡翠戒指的人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "龐園丁"
+            },
+            "b": {
+              "cat": "items",
+              "val": "翡翠戒指"
+            }
+          }
+        },
+        {
+          "text": "賀伯爵當晚另有去處，並非身上帶著翡翠戒指的那位。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "賀伯爵"
+            },
+            "b": {
+              "cat": "items",
+              "val": "翡翠戒指"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "龐園丁",
+            "賀伯爵",
+            "翟女爵"
+          ],
+          "locations": [
+            "東廂臥室",
+            "書房",
+            "宴會長廳"
+          ],
+          "items": [
+            "褪色情書",
+            "翡翠戒指",
+            "銀燭台"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6Ium+kOWckuS4gSIsImxvY2F0aW9ucyI6IuabuOaIvyIsIml0ZW1zIjoi6KSq6Imy5oOF5pu4In0seyJwZXJzb25zIjoi6LOA5Lyv54i1IiwibG9jYXRpb25zIjoi5a605pyD6ZW35buzIiwiaXRlbXMiOiLpioDnh63lj7AifSx7InBlcnNvbnMiOiLnv5/lpbPniLUiLCJsb2NhdGlvbnMiOiLmnbHlu4Loh6XlrqQiLCJpdGVtcyI6Iue/oee/oOaIkuaMhyJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「宅邸的訪客簿留了記錄，翟女爵當時待在東廂臥室。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「賀伯爵當晚另有去處，並非身上帶著翡翠戒指的那位。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——翟女爵的隨身物品，八成就是翡翠戒指。"
+      ],
+      "generator_seed": 42001361,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 5
+      }
+    },
+    {
+      "stage_id": 24,
+      "title": "午夜快車・第 24 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "汽笛長鳴的深夜，一樁竊案驚動了整列快車。乘客各執一詞，唯有交叉比對時間、車廂與隨身之物，才能揪出說謊的那一位。",
+      "clues": [
+        {
+          "text": "不必再懷疑，麥小姐當時待在吸菸室，這一點證據確鑿。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "吸菸室"
+            }
+          }
+        },
+        {
+          "text": "至少有一件事很清楚：費醫生並非身上帶著銀懷錶的那個人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "費醫生"
+            },
+            "b": {
+              "cat": "items",
+              "val": "銀懷錶"
+            }
+          }
+        },
+        {
+          "text": "無論如何，說韓上校當時待在頭等臥舖是講不通的，這條路可以劃掉。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "韓上校"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            }
+          }
+        },
+        {
+          "text": "列車長的證詞把麥小姐釘死了：案發時，{person}身上帶著旅行日記。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "麥小姐"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "麥小姐",
+            "韓上校",
+            "費醫生"
+          ],
+          "locations": [
+            "司機室",
+            "頭等臥舖",
+            "吸菸室"
+          ],
+          "items": [
+            "銀懷錶",
+            "褪色車票",
+            "旅行日記"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6Ium6peWwj+WnkCIsImxvY2F0aW9ucyI6IuWQuOiPuOWupCIsIml0ZW1zIjoi5peF6KGM5pel6KiYIn0seyJwZXJzb25zIjoi6Z+T5LiK5qChIiwibG9jYXRpb25zIjoi5Y+45qmf5a6kIiwiaXRlbXMiOiLpioDmh7fpjLYifSx7InBlcnNvbnMiOiLosrvphqvnlJ8iLCJsb2NhdGlvbnMiOiLpoK3nrYnoh6XoiJYiLCJpdGVtcyI6IuikquiJsui7iuelqCJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「列車長的證詞把麥小姐釘死了：案發時，{person}身上帶著旅行日記。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「無論如何，說韓上校當時待在頭等臥舖是講不通的，這條路可以劃掉。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——韓上校的所在，八成就是司機室。"
+      ],
+      "generator_seed": 42001463,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 4
+      }
+    },
+    {
+      "stage_id": 25,
+      "title": "歌劇院・第 25 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "首演之夜，帷幕落下時後台傳出驚呼，一位要角倒在化妝間。劇院經理把調查託付給你，觀眾席仍在鼓掌。",
+      "clues": [
+        {
+          "text": "羅首席當時正在別處，並非身上帶著老懷錶的那位。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "羅首席"
+            },
+            "b": {
+              "cat": "items",
+              "val": "老懷錶"
+            }
+          }
+        },
+        {
+          "text": "「譚樂評當時待在道具倉庫」與提詞員的說法不符，站不住腳。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "譚樂評"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "道具倉庫"
+            }
+          }
+        },
+        {
+          "text": "「譚樂評當時待在正廳前排」與提詞員的說法不符，站不住腳。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "譚樂評"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "正廳前排"
+            }
+          }
+        },
+        {
+          "text": "「羅首席當時待在道具倉庫」與提詞員的說法不符，站不住腳。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "羅首席"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "道具倉庫"
+            }
+          }
+        },
+        {
+          "text": "眾人異口同聲，譚樂評身上帶著紅絲絨手套。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "譚樂評"
+            },
+            "b": {
+              "cat": "items",
+              "val": "紅絲絨手套"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "羅首席",
+            "譚樂評",
+            "賈指揮"
+          ],
+          "locations": [
+            "正廳前排",
+            "道具倉庫",
+            "頂樓機關房"
+          ],
+          "items": [
+            "紅絲絨手套",
+            "鑲鑽面具",
+            "老懷錶"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6Iue+hemmluW4rSIsImxvY2F0aW9ucyI6Iuato+W7s+WJjeaOkiIsIml0ZW1zIjoi6ZGy6ZG96Z2i5YW3In0seyJwZXJzb25zIjoi6K2a5qiC6KmVIiwibG9jYXRpb25zIjoi6aCC5qiT5qmf6Zec5oi/IiwiaXRlbXMiOiLntIXntbLntajmiYvlpZcifSx7InBlcnNvbnMiOiLos4jmjIfmj64iLCJsb2NhdGlvbnMiOiLpgZPlhbflgInluqsiLCJpdGVtcyI6IuiAgeaHt+mMtiJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「眾人異口同聲，譚樂評身上帶著紅絲絨手套。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「羅首席當時正在別處，並非身上帶著老懷錶的那位。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——羅首席的隨身物品，八成就是鑲鑽面具。"
+      ],
+      "generator_seed": 42001565,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 5
+      }
+    },
+    {
+      "stage_id": 26,
+      "title": "濱海郵輪・第 26 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "海上無處可逃，一件貴重之物在午夜前不翼而飛。乘客的說詞像浪一樣起伏，唯有理清時間與艙房才能靠岸。",
+      "clues": [
+        {
+          "text": "「蘇畫家身上帶著象牙菸嘴」這個說法與其他證詞相牴觸，不能成立。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "b": {
+              "cat": "items",
+              "val": "象牙菸嘴"
+            }
+          }
+        },
+        {
+          "text": "船上的登記簿寫得明白，聶記者身上帶著空酒瓶。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "聶記者"
+            },
+            "b": {
+              "cat": "items",
+              "val": "空酒瓶"
+            }
+          }
+        },
+        {
+          "text": "侍者的回憶很篤定：郝船長當時待在船長室。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "船長室"
+            }
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——蘇畫家當時待在鍋爐機艙。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "鍋爐機艙"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "蘇畫家",
+            "郝船長",
+            "聶記者"
+          ],
+          "locations": [
+            "宴會廳",
+            "鍋爐機艙",
+            "船長室"
+          ],
+          "items": [
+            "空酒瓶",
+            "象牙菸嘴",
+            "密封信封"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IuiYh+eVq+WutiIsImxvY2F0aW9ucyI6IumNi+eIkOapn+iJmSIsIml0ZW1zIjoi5a+G5bCB5L+h5bCBIn0seyJwZXJzb25zIjoi6YOd6Ii56ZW3IiwibG9jYXRpb25zIjoi6Ii56ZW35a6kIiwiaXRlbXMiOiLosaHniZnoj7jlmLQifSx7InBlcnNvbnMiOiLogbboqJjogIUiLCJsb2NhdGlvbnMiOiLlrrTmnIPlu7MiLCJpdGVtcyI6IuepuumFkueTtiJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「船上的登記簿寫得明白，聶記者身上帶著空酒瓶。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「「蘇畫家身上帶著象牙菸嘴」這個說法與其他證詞相牴觸，不能成立。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——郝船長的隨身物品，八成就是象牙菸嘴。"
+      ],
+      "generator_seed": 42001667,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 4
+      }
+    },
+    {
+      "stage_id": 27,
+      "title": "濱海郵輪・第 27 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "豪華郵輪駛離港口的第一夜，一場宴會後有人失蹤，甲板上只留下未竟的線索。船長把調查權交給了你。",
+      "clues": [
+        {
+          "text": "「蘇畫家當時待在鍋爐機艙」這個說法與其他證詞相牴觸，不能成立。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "鍋爐機艙"
+            }
+          }
+        },
+        {
+          "text": "船上的登記簿寫得明白，蘇畫家身上帶著密封信封。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "蘇畫家"
+            },
+            "b": {
+              "cat": "items",
+              "val": "密封信封"
+            }
+          }
+        },
+        {
+          "text": "「郝船長身上帶著珍珠項鍊」這個說法與其他證詞相牴觸，不能成立。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "items",
+              "val": "珍珠項鍊"
+            }
+          }
+        },
+        {
+          "text": "船上的登記簿寫得明白，郝船長當時待在船長室。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "船長室"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "郝船長",
+            "藍歌手",
+            "蘇畫家"
+          ],
+          "locations": [
+            "船長室",
+            "救生艇區",
+            "鍋爐機艙"
+          ],
+          "items": [
+            "密封信封",
+            "珍珠項鍊",
+            "航海羅盤"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IumDneiIuemVtyIsImxvY2F0aW9ucyI6IuiIuemVt+WupCIsIml0ZW1zIjoi6Iiq5rW3576F55ukIn0seyJwZXJzb25zIjoi6JeN5q2M5omLIiwibG9jYXRpb25zIjoi6Y2L54iQ5qmf6ImZIiwiaXRlbXMiOiLnj43nj6DpoIXpjYoifSx7InBlcnNvbnMiOiLomIfnlavlrrYiLCJsb2NhdGlvbnMiOiLmlZHnlJ/oiYfljYAiLCJpdGVtcyI6IuWvhuWwgeS/oeWwgSJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「船上的登記簿寫得明白，蘇畫家身上帶著密封信封。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「「郝船長身上帶著珍珠項鍊」這個說法與其他證詞相牴觸，不能成立。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——藍歌手的所在，八成就是鍋爐機艙。"
+      ],
+      "generator_seed": 42001769,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 4
+      }
+    },
+    {
+      "stage_id": 28,
+      "title": "午夜快車・第 28 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "午夜快車在暴風雪中停駛，頭等車廂裡一名旅客再也沒有醒來。列車長把所有人的口供交到你手上——真相就藏在這班車的每一節車廂之間。",
+      "clues": [
+        {
+          "text": "葛神父矢口否認，而現場也還她清白——她絕不是當時待在頭等臥舖的那位。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "頭等臥舖"
+            }
+          }
+        },
+        {
+          "text": "翻遍旅客名冊後可以確定，韓上校身上帶著皮質手套。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "韓上校"
+            },
+            "b": {
+              "cat": "items",
+              "val": "皮質手套"
+            }
+          }
+        },
+        {
+          "text": "不必再懷疑，莫伯爵夫人當時待在餐車，這一點證據確鑿。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "餐車"
+            }
+          }
+        },
+        {
+          "text": "列車長的證詞把葛神父釘死了：案發時，{person}身上帶著鍍金打火機。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "葛神父"
+            },
+            "b": {
+              "cat": "items",
+              "val": "鍍金打火機"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "莫伯爵夫人",
+            "葛神父",
+            "韓上校"
+          ],
+          "locations": [
+            "頭等臥舖",
+            "觀景車廂",
+            "餐車"
+          ],
+          "items": [
+            "鍍金打火機",
+            "皮質手套",
+            "銀懷錶"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IuiOq+S8r+eIteWkq+S6uiIsImxvY2F0aW9ucyI6IumkkOi7iiIsIml0ZW1zIjoi6YqA5oe36Yy2In0seyJwZXJzb25zIjoi6JGb56We54i2IiwibG9jYXRpb25zIjoi6KeA5pmv6LuK5buCIiwiaXRlbXMiOiLpjY3ph5HmiZPngavmqZ8ifSx7InBlcnNvbnMiOiLpn5PkuIrmoKEiLCJsb2NhdGlvbnMiOiLpoK3nrYnoh6XoiJYiLCJpdGVtcyI6IuearuizquaJi+WllyJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「翻遍旅客名冊後可以確定，韓上校身上帶著皮質手套。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「葛神父矢口否認，而現場也還她清白——她絕不是當時待在頭等臥舖的那位。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——莫伯爵夫人的隨身物品，八成就是銀懷錶。"
+      ],
+      "generator_seed": 42001871,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 4
+      }
+    },
+    {
+      "stage_id": 29,
+      "title": "午夜快車・第 29 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "午夜快車在暴風雪中停駛，頭等車廂裡一名旅客再也沒有醒來。列車長把所有人的口供交到你手上——真相就藏在這班車的每一節車廂之間。",
+      "clues": [
+        {
+          "text": "至少有一件事很清楚：莫伯爵夫人並非當時待在司機室的那個人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "司機室"
+            }
+          }
+        },
+        {
+          "text": "至少有一件事很清楚：莫伯爵夫人並非當時待在吸菸室的那個人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "吸菸室"
+            }
+          }
+        },
+        {
+          "text": "至少有一件事很清楚：包商人並非當時待在司機室的那個人。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "司機室"
+            }
+          }
+        },
+        {
+          "text": "翻遍旅客名冊後可以確定，包商人身上帶著旅行日記。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "包商人"
+            },
+            "b": {
+              "cat": "items",
+              "val": "旅行日記"
+            }
+          }
+        },
+        {
+          "text": "翻遍旅客名冊後可以確定，莫伯爵夫人身上帶著皮質手套。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "莫伯爵夫人"
+            },
+            "b": {
+              "cat": "items",
+              "val": "皮質手套"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "包商人",
+            "莫伯爵夫人",
+            "韓上校"
+          ],
+          "locations": [
+            "餐車",
+            "司機室",
+            "吸菸室"
+          ],
+          "items": [
+            "旅行日記",
+            "褪色車票",
+            "皮質手套"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IuWMheWVhuS6uiIsImxvY2F0aW9ucyI6IuWQuOiPuOWupCIsIml0ZW1zIjoi5peF6KGM5pel6KiYIn0seyJwZXJzb25zIjoi6I6r5Lyv54i15aSr5Lq6IiwibG9jYXRpb25zIjoi6aSQ6LuKIiwiaXRlbXMiOiLnmq7os6rmiYvlpZcifSx7InBlcnNvbnMiOiLpn5PkuIrmoKEiLCJsb2NhdGlvbnMiOiLlj7jmqZ/lrqQiLCJpdGVtcyI6IuikquiJsui7iuelqCJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「翻遍旅客名冊後可以確定，莫伯爵夫人身上帶著皮質手套。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「至少有一件事很清楚：包商人並非當時待在司機室的那個人。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——韓上校的所在，八成就是司機室。"
+      ],
+      "generator_seed": 42001973,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 5
+      }
+    },
+    {
+      "stage_id": 30,
+      "title": "濱海郵輪・第 30 號懸案（現場搜查官）",
+      "difficulty": "easy",
+      "description": "豪華郵輪駛離港口的第一夜，一場宴會後有人失蹤，甲板上只留下未竟的線索。船長把調查權交給了你。",
+      "clues": [
+        {
+          "text": "侍者的回憶很篤定：郝船長身上帶著珍珠項鍊。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "items",
+              "val": "珍珠項鍊"
+            }
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——樂領事身上帶著密封信封。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "樂領事"
+            },
+            "b": {
+              "cat": "items",
+              "val": "密封信封"
+            }
+          }
+        },
+        {
+          "text": "這一點毋庸置疑——樂領事當時待在上層甲板。",
+          "cond": {
+            "op": "link",
+            "a": {
+              "cat": "persons",
+              "val": "樂領事"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "上層甲板"
+            }
+          }
+        },
+        {
+          "text": "「郝船長當時待在宴會廳」這個說法與其他證詞相牴觸，不能成立。",
+          "cond": {
+            "op": "neg",
+            "a": {
+              "cat": "persons",
+              "val": "郝船長"
+            },
+            "b": {
+              "cat": "locations",
+              "val": "宴會廳"
+            }
+          }
+        }
+      ],
+      "matrix_setup": {
+        "dimensions": {
+          "categoryCount": 3,
+          "elementCount": 3,
+          "categories": [
+            "persons",
+            "locations",
+            "items"
+          ]
+        },
+        "headers": {
+          "persons": [
+            "蘇畫家",
+            "樂領事",
+            "郝船長"
+          ],
+          "locations": [
+            "宴會廳",
+            "上層甲板",
+            "鍋爐機艙"
+          ],
+          "items": [
+            "珍珠項鍊",
+            "密封信封",
+            "褪色照片"
+          ]
+        }
+      },
+      "grid_mode": "anchored",
+      "answers_b64": "W3sicGVyc29ucyI6IuiYh+eVq+WutiIsImxvY2F0aW9ucyI6IuWutOacg+W7syIsIml0ZW1zIjoi6KSq6Imy54Wn54mHIn0seyJwZXJzb25zIjoi5qiC6aCY5LqLIiwibG9jYXRpb25zIjoi5LiK5bGk55Sy5p2/IiwiaXRlbXMiOiLlr4blsIHkv6HlsIEifSx7InBlcnNvbnMiOiLpg53oiLnplbciLCJsb2NhdGlvbnMiOiLpjYvniJDmqZ/oiZkiLCJpdGVtcyI6IuePjeePoOmghemNiiJ9XQ==",
+      "hints": [
+        "偵探筆記其一：從最直接的一條口供切入——「這一點毋庸置疑——樂領事當時待在上層甲板。」。它能立刻在矩陣上落下第一個 O，是全局最穩的起點。",
+        "偵探筆記其二：接著別急著猜。把「「郝船長當時待在宴會廳」這個說法與其他證詞相牴觸，不能成立。」和你已確定的 O 交叉比對，一整排的排除（X）會自己浮現。",
+        "偵探筆記其三：若仍卡著，我幾乎替你說破了——蘇畫家的隨身物品，八成就是褪色照片。"
+      ],
+      "generator_seed": 42002075,
+      "solver_report": {
+        "solutions": 1,
+        "solvedByPropagationOnly": true,
+        "propagationRounds": 3,
+        "clueCount": 4
+      }
     }
   ]
 }

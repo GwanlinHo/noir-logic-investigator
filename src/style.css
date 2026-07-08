@@ -10,6 +10,9 @@
   --color-noir-gridLine: #44524E;
   --color-noir-muted: #6B7280;
   --color-noir-accent: #C2A678;
+  /* 里程碑卡「紅銅粗框」專用色（Sprint 6 鼓勵卡片系統，見第 5.2 節），
+     與 noir-accent（霧金）區分，不影響既有色票。 */
+  --color-noir-copper: #B5602A;
 
   --font-story: "Noto Serif TC", "Songti TC", serif;
   --font-interface: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",

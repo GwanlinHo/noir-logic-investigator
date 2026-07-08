@@ -7,6 +7,7 @@ import HomeView from './views/HomeView.vue'
 import StageSelectView from './views/StageSelectView.vue'
 import StageView from './views/StageView.vue'
 import TutorialView from './views/TutorialView.vue'
+import CollectionView from './views/CollectionView.vue'
 
 // 教學關 stage_id 全域唯一為 1（見 public/data/tutorial.json），一律走
 // TutorialView（含互動導覽腳本與已完成後的重玩模式），其餘關卡走 StageView。
@@ -27,5 +28,6 @@ const isTutorialStage = computed(
   <StageSelectView v-else-if="ui.currentView === 'select'" />
   <TutorialView v-else-if="isTutorialStage" />
   <StageView v-else-if="ui.currentView === 'stage'" />
+  <CollectionView v-else-if="ui.currentView === 'collection'" />
   <HomeView v-else />
 </template>
