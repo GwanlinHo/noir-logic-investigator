@@ -5,36 +5,59 @@
 
 <template>
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 460" role="img" aria-label="偵探小女生舉著大放大鏡觀察你">
+  <defs>
+    <pattern id="tweed" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="9" height="9" fill="#8A7454"/>
+      <line x1="0" y1="2.5" x2="9" y2="2.5" stroke="#6E5C42" stroke-width="1.8"/>
+      <line x1="0" y1="6.5" x2="9" y2="6.5" stroke="#A08A62" stroke-width="1.1"/>
+    </pattern>
+  </defs>
   
     <defs>
       <clipPath id="lensClip"><circle cx="262" cy="204" r="80"/></clipPath>
     </defs>
   
-    <!-- 身體：霧金風衣 -->
-    <g>
-      <path d="M152 336 Q150 300 174 288 L246 288 Q270 300 268 336 L272 408 Q273 420 262 420 L158 420 Q147 420 148 408 Z" fill="#C2A678" stroke="#8F7A55" stroke-width="3"/>
-      <path d="M210 284 L210 418" stroke="#8F7A55" stroke-width="3"/>
-      <circle cx="196" cy="318" r="4" fill="#5C4F38"/>
-      <circle cx="196" cy="342" r="4" fill="#5C4F38"/>
-      <rect x="152" y="356" width="116" height="15" rx="6" fill="#2D3633"/>
-      <rect x="199" y="353" width="22" height="21" rx="4" fill="#E6DFD3" stroke="#2D3633" stroke-width="3"/>
-      <path d="M184 290 L210 302 L186 310 Z" fill="#A98F63"/>
-      <path d="M236 290 L210 302 L234 310 Z" fill="#A98F63"/>
-      <ellipse cx="180" cy="428" rx="20" ry="11" fill="#2D3633"/>
-      <ellipse cx="240" cy="428" rx="20" ry="11" fill="#2D3633"/>
-    </g>
+      <!-- 長直髮側束（垂至腰際） -->
+  <path d="M112 200 Q100 292 120 354 Q130 366 140 352 Q130 284 134 214 Z" fill="#3B3128"/>
+  <path d="M308 200 Q320 292 300 354 Q290 366 280 352 Q290 284 286 214 Z" fill="#3B3128"/>
 
-  <!-- 短披肩（與風衣同布料、前襟金釦） -->
+<!-- 身體：白襯衫領結、呢料外套短褲、長筒綁帶靴 -->
   <g>
-    <path d="M154 302 Q156 286 176 282 L244 282 Q264 286 266 302 Q268 320 254 330 Q232 340 210 340 Q188 340 166 330 Q152 320 154 302 Z" fill="#B49766" stroke="#8F7A55" stroke-width="3"/>
-    <path d="M176 284 Q210 300 244 284" fill="none" stroke="#8F7A55" stroke-width="2.5" opacity="0.6"/>
-    <circle cx="210" cy="298" r="4.5" fill="#5C4F38"/>
+    <rect x="188" y="372" width="14" height="28" rx="6" fill="#EFDCC3"/>
+    <rect x="218" y="372" width="14" height="28" rx="6" fill="#EFDCC3"/>
+    <rect x="183" y="392" width="24" height="42" rx="9" fill="#3B3128"/>
+    <rect x="213" y="392" width="24" height="42" rx="9" fill="#3B3128"/>
+    <path d="M189 402 h12 M189 410 h12 M189 418 h12" stroke="#6B5B44" stroke-width="2"/>
+    <path d="M219 402 h12 M219 410 h12 M219 418 h12" stroke="#6B5B44" stroke-width="2"/>
+    <ellipse cx="196" cy="436" rx="17" ry="8" fill="#2A231C"/>
+    <ellipse cx="226" cy="436" rx="17" ry="8" fill="#2A231C"/>
+    <path d="M182 288 L238 288 L236 350 L184 350 Z" fill="#E6DFD3"/>
+    <path d="M198 288 L210 304 L186 298 Z" fill="#F2EDE2" stroke="#D6CBB6" stroke-width="1.5"/>
+    <path d="M222 288 L210 304 L234 298 Z" fill="#F2EDE2" stroke="#D6CBB6" stroke-width="1.5"/>
+    <path d="M210 308 l-13 9 l1 -16 Z" fill="#44524E"/>
+    <path d="M210 308 l13 9 l-1 -16 Z" fill="#44524E"/>
+    <circle cx="210" cy="307" r="4.2" fill="#C2A678"/>
+    <path d="M178 346 L242 346 L246 378 Q246 384 240 384 L216 384 L210 370 L204 384 L180 384 Q174 384 174 378 Z" fill="url(#tweed)" stroke="#6E5C42" stroke-width="2.5"/>
+    <path d="M166 294 Q158 300 158 320 L160 364 Q160 372 170 372 L190 372 L194 291 Q178 288 166 294 Z" fill="url(#tweed)" stroke="#6E5C42" stroke-width="2.5"/>
+    <path d="M254 294 Q262 300 262 320 L260 364 Q260 372 250 372 L230 372 L226 291 Q242 288 254 294 Z" fill="url(#tweed)" stroke="#6E5C42" stroke-width="2.5"/>
+    <path d="M194 291 L186 312 L178 295 Z" fill="#A08A62"/>
+    <path d="M226 291 L234 312 L242 295 Z" fill="#A08A62"/>
+    <circle cx="188" cy="330" r="3.2" fill="#5C4F38"/>
+    <circle cx="188" cy="348" r="3.2" fill="#5C4F38"/>
+  </g>
+
+  <!-- 短披肩（前開式呢料，露出襯衫領結） -->
+  <g>
+    <path d="M154 300 Q156 286 176 282 L196 284 Q192 316 178 326 Q160 320 154 300 Z" fill="url(#tweed)" stroke="#6E5C42" stroke-width="2.5"/>
+    <path d="M266 300 Q264 286 244 282 L224 284 Q228 316 242 326 Q260 320 266 300 Z" fill="url(#tweed)" stroke="#6E5C42" stroke-width="2.5"/>
+    <circle cx="210" cy="288" r="3.5" fill="#C2A678"/>
+    <path d="M199 288 L221 288" stroke="#C2A678" stroke-width="2"/>
   </g>
 
   
     <!-- 手臂袖子（風衣色，伸向鏡柄） -->
-    <path d="M160 300 Q128 328 152 352 Q168 364 194 350" fill="none" stroke="#C2A678" stroke-width="19" stroke-linecap="round"/>
-    <path d="M258 302 Q258 324 238 338" fill="none" stroke="#C2A678" stroke-width="19" stroke-linecap="round"/>
+    <path d="M160 300 Q128 328 152 352 Q168 364 194 350" fill="none" stroke="url(#tweed)" stroke-width="19" stroke-linecap="round"/>
+    <path d="M258 302 Q258 324 238 338" fill="none" stroke="url(#tweed)" stroke-width="19" stroke-linecap="round"/>
   
     <!-- 頭部 -->
     <g>
@@ -49,10 +72,10 @@
       <path d="M118 182 Q120 126 210 120 Q300 126 302 182 Q286 160 264 172 Q248 148 222 166 Q206 144 184 164 Q162 148 146 172 Q132 158 118 182 Z" fill="#3B3128"/>
   
       <!-- 獵鹿帽：較輕薄的帽體與帽簷 -->
-      <path d="M122 140 Q128 72 210 68 Q292 72 298 140 Q256 122 210 122 Q164 122 122 140 Z" fill="#2D3633"/>
+      <path d="M122 140 Q128 72 210 68 Q292 72 298 140 Q256 122 210 122 Q164 122 122 140 Z" fill="url(#tweed)"/>
       <path d="M122 140 Q128 72 210 68 Q292 72 298 140" fill="none" stroke="#44524E" stroke-width="3"/>
       <path d="M150 96 Q210 80 270 96" fill="none" stroke="#44524E" stroke-width="2.5"/>
-      <ellipse cx="210" cy="136" rx="94" ry="12" fill="#232B28"/>
+      <ellipse cx="210" cy="136" rx="94" ry="12" fill="#6E5C42"/>
       <circle cx="210" cy="70" r="8" fill="#C2A678"/>
   
       <!-- 左眼（正常大小）與眉 -->

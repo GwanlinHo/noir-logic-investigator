@@ -51,3 +51,11 @@
 
 * 完成：依使用者回饋將主角改為瘦身版（窄版風衣、手臂 24 改 19、臉水平縮 0.93）並新增短披肩（Inverness 風、同布料、前襟金釦）。四種姿勢（主視覺、指向講解、歪頭困惑、舉帽歡呼）與 src/components/MascotMain.vue 同步更新，npm run build 通過。角色規格已補記於 GAME_PLAN_V2.md 2.3 節。
 * 下一步：等 dev-core (opus) 完成 Sprint 2 題庫工具鏈後續作 Sprint 3。
+
+---
+
+## 2026-07-08 Sprint 1 角色二次修訂 / 主控 (fable)
+
+* 完成：依使用者提供的橋本環奈偵探扮相參考照改版角色：呢料（tweed）獵鹿帽與外套（SVG pattern 斜紋）、白襯衫加領結、呢料短褲、長筒綁帶靴、長直髮側束；短披肩保留並改為前開式呢料（露出領結）。四姿勢 + MascotMain.vue + favicon/PWA 圖示同步更新，build 通過。
+* Debug：dev-core (opus) 於 Sprint 2 中途因 API 內容過濾誤判終止（solver/generate/wordbanks 已完成、validate-stages 與題庫未產出），已以 SendMessage 從斷點復工。
+* 下一步：dev-core 完成後由主控審文案品質，接著 Sprint 3。
