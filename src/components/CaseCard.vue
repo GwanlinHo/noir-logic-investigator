@@ -179,13 +179,20 @@ const showStatsAndTeaser = computed(() => props.card.type !== 'milestone' && sta
             <p class="font-story text-sm leading-snug">{{ stage?.title }}</p>
           </template>
 
-          <p class="font-story text-sm leading-relaxed flex-1 overflow-y-auto px-1 line-clamp-5">
+          <!-- 鼓勵語：有統計列的卡型（結案卡/毅力卡）改用固定高度容器 + overflow 安全裁切
+               （.case-quote-fixed），不用 flex-1 + line-clamp——此版 Chromium 上 line-clamp
+               的 -webkit-box 與 flex-1 組合會使兩行以上文字溢出 flex 項目、與下方統計列重疊。
+               里程碑卡（無統計列）不受影響，維持原本 flex-1 版面不動。 -->
+          <p
+            class="font-story text-sm leading-relaxed px-1"
+            :class="showStatsAndTeaser ? 'case-quote-fixed' : 'flex-1 overflow-y-auto'"
+          >
             {{ quoteText }}
           </p>
 
           <div
             v-if="showStatsAndTeaser"
-            class="font-interface text-xs flex gap-4 justify-center w-full border-t pt-2 border-current/20 shrink-0"
+            class="font-interface text-xs flex gap-4 justify-center w-full border-t pt-2 border-current/20 shrink-0 mt-auto"
           >
             <span>用時 {{ elapsedLabel }}</span>
             <span>提示 {{ card.stats?.hints_used ?? 0 }} 次</span>
@@ -239,6 +246,14 @@ const showStatsAndTeaser = computed(() => props.card.type !== 'milestone' && sta
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+/* 結案卡/毅力卡的鼓勵語固定高度容器：恰好 3 行（text-sm 0.875rem x leading-relaxed 1.625），
+   超出部分安全裁切，與下方統計列（mt-auto 貼齊卡面底部）永不重疊。
+   卡池鼓勵語最長約 40 字，於卡面寬度下至多 3 行，正常情況不會被裁到。 */
+.case-quote-fixed {
+  flex: none;
+  height: calc(3 * 1.625em);
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

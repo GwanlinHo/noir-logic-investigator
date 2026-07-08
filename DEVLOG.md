@@ -277,3 +277,35 @@
 * 截圖清單（皆存於 scratchpad，未進 repo，路徑前綴 `/tmp/claude-1000/-home-pi-WorkDir/bdc864d7-c992-416e-a581-b8b3841876d4/scratchpad/e2e-final/`）：`desktop-home.png`（桌機首頁）、`desktop-hard71.png`（桌機 hard #71 六子矩陣階梯）、`desktop-collection.png`（桌機檔案室網格，亦可見上述文字重疊缺陷的原始未放大版本）、`mascot-animation.png`（主角動畫 diff 用截圖）、`defect-casecard-text-overlap.png`（缺陷重現放大截圖）。
 * 建議：**GO（建議放行部署）**。第 7.1 節測試矩陣列出的 E2E 範圍（教學關到過關領卡完整流程、錯誤提交回饋、提示解鎖、離線模式含「載入一次後重整仍可玩、進度保留」、收藏冊、手機 390x844／桌機 1280 寬雙視口）全數以自動化腳本覆蓋且通過，核心離線可玩性（本案最高風險項）驗證扎實：從未造訪過的難度離線一樣能看清單、進關卡、過關、發卡、寫進度，證明 v2 移除 runtimeCaching、全題庫 precache 的策略確實奏效。發現的唯一缺陷（結案卡文字重疊）是視覺瑕疵、不影響任何遊戲邏輯或存檔正確性、且發生條件明確（鼓勵語恰好斷成 2 行時），不構成阻擋部署的理由，但建議部署前後由 dev-ui 快速補一版修掉，避免女兒實測時卡面看起來「壞掉」影響蒐集卡片的樂趣。Lighthouse PWA 稽核與 iOS/Android 實機驗收（7.1 節列的另兩項）本輪仍非本次任務範圍，維持 Sprint 6 紀錄中「待部署後另行安排」的狀態，不影響本次 GO 建議。
 * 下一步：建議 dev-ui 針對 `CaseCard.vue` 文字重疊修一版、test-e2e 或 test-unit 複驗；主控視情況安排 Lighthouse CI 與 iOS Safari／Android Chrome 實機驗收；全部確認後才交由使用者執行 `git add`／`commit`／`push`（本代理鐵律不可執行 git，未做任何提交，`tests/e2e/final-acceptance.mjs` 為新增的未追蹤檔案，留給使用者或下一位代理決定是否納入版本控制）。
+
+---
+
+## 2026-07-08 Sprint 6 缺陷修復 / dev-ui (sonnet)
+
+* 缺陷（最終驗收 test-e2e 回報）：`CaseCard.vue` 結案卡／毅力卡（有統計列的卡型）的鼓勵語換行到第 2 行以上時，文字與下方「用時／提示」統計列重疊；里程碑卡（無統計列）不受影響。
+* 根因：鼓勵語 `<p>` 同時套 `flex-1 overflow-y-auto` 與 `line-clamp-5`。`line-clamp` 會把元素改成 `display: -webkit-box`，在本機 Chromium 126 上與 flex 項目的 `flex-1`（`flex:1 1 0%`）高度計算組合時，兩行以上的文字實際佔用高度超出 flexbox 配置給它的槽位、溢出蓋到下一個 flex 子元素（統計列），`overflow-y-auto` 也因 `-webkit-box` 而失效（與 test-e2e 的推測成因一致）。
+* 修法（僅動 `src/components/CaseCard.vue` 一檔）：
+  1. 鼓勵語 `<p>` 的 class 改為條件式——有統計列的卡型（`showStatsAndTeaser` 為真，即結案卡／毅力卡且 stage 已載入）改套新增的 scoped CSS `.case-quote-fixed`（`flex: none; height: calc(3 * 1.625em); overflow: hidden`，固定 3 行高度＝text-sm 0.875rem x leading-relaxed 1.625，超出安全裁切），完全不用 `flex-1` 與 `line-clamp`；里程碑卡維持原本 `flex-1 overflow-y-auto`，版面未動。
+  2. 統計列 `<div>` 補 `mt-auto`，統計列＋teaser 貼齊卡面底部（原本由 `flex-1` 撐開的效果改由 `mt-auto` 承擔），視覺錨定與修復前一致。
+* 測試結果：`npm run build` 通過（precache 16 entries / 512.11 KiB）；`npm test` 5 檔 55 例全綠；puppeteer headless（390x844，腳本 `overlap_check.mjs` 存 scratchpad 未進 repo）7 項檢查全數通過——種入 quote_id 2（28 字，實測 3 行）的結案卡開放大檢視，量測 boundingRect 確認鼓勵語底邊（408.5px）不越過統計列頂邊（524.0px），截圖（scratchpad `shot5_overlap_fixed.png`）肉眼複核無重疊；同場景驗證里程碑卡鼓勵語未套 `.case-quote-fixed`、仍為 `flex-1`（版面確實未被動到）。另重跑 Sprint 6 完整自測腳本 24 項檢查全綠、無回歸。測後 preview server 與 headless chromium 皆已收掉、port 4177 釋放。
+* 除錯記錄（自查腳本本身的兩個瑕疵，非產品缺陷，已修正）：(1) 種入 localStorage 後用 hash 導覽進檔案室，Pinia store 仍是種入前狀態（Sprint 5 DEVLOG 已知陷阱），補 `page.reload()` 解決；(2) 量測統計列時用泛用 `div` 掃描誤中外層容器（外層 flex 容器的 textContent 同樣含「用時／提示」），改用 `div.border-t` 精準選取。
+* 已知限制：`.case-quote-fixed` 固定 3 行，若未來卡池新增超過 3 行的長鼓勵語（窄卡面約 40 字以上）會被裁切；屆時可改 4 行高度或縮字級，撰寫卡池文案時留意長度即可。
+* 下一步：建議 test-e2e 以其 `defect-casecard-text-overlap` 重現腳本複驗此修復；其餘收尾事項（Lighthouse、實機驗收、git 提交）同前一筆最終驗收紀錄，不變。
+
+---
+
+## 2026-07-08 CaseCard 重疊缺陷修復複驗 / test-e2e (sonnet)
+
+* 任務範圍：針對 dev-ui 前一筆修復（`.case-quote-fixed` 固定 3 行高引言容器 + 統計列 `mt-auto`，里程碑卡未動）做針對性複驗。遵守鐵律：未修改任何產品碼、未執行 git；複驗腳本存 scratchpad（`e2e-final/verify-casecard-fix.mjs`、`check-teaser.mjs`），未進 repo；驗畢已關閉瀏覽器與 preview server（4179 埠），確認無殘留 vite/chromium 程序、使用者桌面既有常駐 chromium 未受影響。
+* 複驗方式：`npm run build`（成功，precache 16 entries / 512.11 KiB）+ `vite preview`（4179 埠）；用與原缺陷回報完全相同的重現路徑——種入含結案卡 #41／#11（鼓勵語於卡面寬度下實測斷成 3 行）與里程碑卡 `clears_1` 的進度，於 1280x800、`deviceScaleFactor:2` 開結案檔案室量測 `getBoundingClientRect()`；另走 easy #12 真實過關流程驗證翻牌動效與現場發出卡片的版面。
+* 複驗結果（8 項全過，判定 **PASS**）：
+  - [O] 結案卡鼓勵語（3 行）與統計列 boundingRect 不再重疊：gap = +8.0px（修復前為重疊負值）。截圖 `e2e-final/casecard-fixed.png`，肉眼核對三行引言完整、統計列以分隔線清楚隔開。
+  - [O] 真實過關流程（easy #12）發出的結案卡（300px 全寬）同樣無重疊，gap = +115.5px。
+  - [O] 里程碑卡版面未被改壞：無統計列、標題「事務所開張」與引言完整、全部文字元素皆在卡面矩形內。截圖 `e2e-final/casecard-milestone-recheck.png`。
+  - [O] 翻牌動效無回歸：真實過關時卡片初始為卡背（無 `is-flipped`）、600ms 後自動翻至正面；結案檔案室 `startFlipped` 卡片直接顯示正面。
+  - [O] 複驗全程 console error / pageerror 0 筆。
+* 複驗腳本自身的一次修正（非產品問題）：量測統計列時「第一個 textContent 含『用時/提示』的 div」會誤中卡面外層容器（父容器 textContent 也包含該字串），造成第一輪誤報重疊；改取「最內層」符合的 div（自身符合且不 contains 其他符合者）後量測正確——與 dev-ui 自查腳本踩到的是同一個坑，後續測試代理量測卡面元素時應注意。
+* 新發現的次要視覺問題（1 項，不影響本次 PASS 判定，回報 dev-ui 供後續迭代）：
+  - **檔案室網格窄卡的 teaser 裁切**：桌機 lg 四欄網格下卡片僅約 212px 寬，關卡標題與 teaser 皆斷成 2 行時，固定 3 行高引言容器把內容整體往下推，teaser（下一關預告）溢出卡面下緣被 `overflow:hidden` 裁切（實測 teaserBottom 489.8 > faceBottom 470.8，約 19px 被切，第一行只露出一半、第二行全隱）。修復前該 teaser 反而完整顯示（因當時引言被壓縮到與統計列重疊），屬本次修法的空間取捨副作用。**放大檢視 modal 與過關結案畫面的 300px 全寬卡完全正常**（teaserBottom 568 < faceBottom 584，完整顯示），玩家細看卡片的兩個主要場景不受影響；網格窄卡本就是縮圖性質、點擊即可放大看完整內容，嚴重度低於原重疊缺陷，判定不阻擋。建議後續修法方向：網格縮圖模式隱藏 teaser（如加 `compact` prop）、或 teaser 改單行 `line-clamp-1`、或窄寬度下引言容器降為 2 行高。
+* 結論：原重疊缺陷確認修復、里程碑卡與翻牌動效無回歸，複驗 **PASS**；前一筆最終驗收的 GO 建議維持不變。上述 teaser 裁切為新記錄的低嚴重度已知問題，可與部署並行處理。
+* 下一步：dev-ui 視需要處理窄卡 teaser 裁切；其餘收尾事項（Lighthouse、實機驗收、git 提交）依最終驗收紀錄規劃進行，不變。
