@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="邏輯偵探圖示">
+  <rect width="512" height="512" fill="#1E2221"/>
+  <g transform="translate(-118,-46) scale(1.78)">
+    <!-- 後髮 -->
+    <path d="M100 172 Q96 256 134 268 L286 268 Q324 256 320 172 Q318 100 210 96 Q102 100 100 172 Z" fill="#3B3128"/>
+    <path d="M114 182 Q102 240 126 266 Q142 246 134 200 Z" fill="#3B3128"/>
+    <path d="M306 182 Q318 240 294 266 Q278 246 286 200 Z" fill="#3B3128"/>
+    <!-- 臉 -->
+    <ellipse cx="210" cy="188" rx="94" ry="84" fill="#EFDCC3"/>
+    <!-- 瀏海 -->
+    <path d="M118 182 Q120 126 210 120 Q300 126 302 182 Q286 160 264 172 Q248 148 222 166 Q206 144 184 164 Q162 148 146 172 Q132 158 118 182 Z" fill="#3B3128"/>
+    <!-- 獵鹿帽 -->
+    <path d="M122 140 Q128 72 210 68 Q292 72 298 140 Q256 122 210 122 Q164 122 122 140 Z" fill="#2D3633"/>
+    <path d="M150 96 Q210 80 270 96" fill="none" stroke="#44524E" stroke-width="2.5"/>
+    <ellipse cx="210" cy="136" rx="94" ry="12" fill="#232B28"/>
+    <circle cx="210" cy="70" r="8" fill="#C2A678"/>
+    <!-- 左眼與眉 -->
+    <ellipse cx="160" cy="200" rx="14" ry="18" fill="#2A2422"/>
+    <circle cx="165" cy="193" r="5" fill="#FFFFFF"/>
+    <path d="M142 172 Q160 162 178 170" fill="none" stroke="#3B3128" stroke-width="5" stroke-linecap="round"/>
+    <!-- 腮紅與嘴 -->
+    <ellipse cx="142" cy="230" rx="13" ry="8" fill="#C2A678" opacity="0.4"/>
+    <path d="M158 244 Q172 256 186 246" fill="none" stroke="#8A6B4F" stroke-width="5" stroke-linecap="round"/>
+    <!-- 鏡片與放大眼 -->
+    <circle cx="262" cy="204" r="80" fill="#BFD4CC" opacity="0.16"/>
+    <g clip-path="url(#iconLensClip)">
+      <ellipse cx="262" cy="210" rx="118" ry="108" fill="#EFDCC3"/>
+      <path d="M198 148 Q242 116 330 140 Q302 130 286 150 Q264 126 236 154 Q216 138 198 148 Z" fill="#3B3128"/>
+      <ellipse cx="262" cy="212" rx="33" ry="41" fill="#2A2422"/>
+      <circle cx="274" cy="197" r="11" fill="#FFFFFF"/>
+      <circle cx="252" cy="226" r="6" fill="#C2A678"/>
+      <path d="M224 156 Q262 138 300 154" fill="none" stroke="#3B3128" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="228" cy="266" rx="24" ry="13" fill="#C2A678" opacity="0.35"/>
+    </g>
+    <circle cx="262" cy="204" r="80" fill="none" stroke="#C2A678" stroke-width="11"/>
+    <circle cx="262" cy="204" r="86" fill="none" stroke="#8F7A55" stroke-width="3"/>
+    <path d="M214 154 Q234 134 262 130" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.35"/>
+  </g>
+  <defs>
+    <clipPath id="iconLensClip"><circle cx="262" cy="204" r="80"/></clipPath>
+  </defs>
+</svg>
