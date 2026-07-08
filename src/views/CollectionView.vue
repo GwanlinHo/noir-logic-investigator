@@ -122,7 +122,9 @@ function backHome() {
           class="flex justify-center"
           @click="openCard(card)"
         >
-          <CaseCard :card="card" :start-flipped="true" />
+          <!-- 縮圖用 compact 模式隱藏 teaser，避免窄卡（桌機四欄約 212px 寬）在標題與
+               teaser 皆斷 2 行時內容溢出卡面下緣；放大檢視 modal 的全寬卡維持完整內容。 -->
+          <CaseCard :card="card" :start-flipped="true" :compact="true" />
         </button>
       </div>
     </div>

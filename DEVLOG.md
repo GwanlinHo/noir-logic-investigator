@@ -309,3 +309,16 @@
   - **檔案室網格窄卡的 teaser 裁切**：桌機 lg 四欄網格下卡片僅約 212px 寬，關卡標題與 teaser 皆斷成 2 行時，固定 3 行高引言容器把內容整體往下推，teaser（下一關預告）溢出卡面下緣被 `overflow:hidden` 裁切（實測 teaserBottom 489.8 > faceBottom 470.8，約 19px 被切，第一行只露出一半、第二行全隱）。修復前該 teaser 反而完整顯示（因當時引言被壓縮到與統計列重疊），屬本次修法的空間取捨副作用。**放大檢視 modal 與過關結案畫面的 300px 全寬卡完全正常**（teaserBottom 568 < faceBottom 584，完整顯示），玩家細看卡片的兩個主要場景不受影響；網格窄卡本就是縮圖性質、點擊即可放大看完整內容，嚴重度低於原重疊缺陷，判定不阻擋。建議後續修法方向：網格縮圖模式隱藏 teaser（如加 `compact` prop）、或 teaser 改單行 `line-clamp-1`、或窄寬度下引言容器降為 2 行高。
 * 結論：原重疊缺陷確認修復、里程碑卡與翻牌動效無回歸，複驗 **PASS**；前一筆最終驗收的 GO 建議維持不變。上述 teaser 裁切為新記錄的低嚴重度已知問題，可與部署並行處理。
 * 下一步：dev-ui 視需要處理窄卡 teaser 裁切；其餘收尾事項（Lighthouse、實機驗收、git 提交）依最終驗收紀錄規劃進行，不變。
+
+---
+
+## 2026-07-08 Sprint 6 缺陷修復 2 / dev-ui (sonnet)
+
+* 缺陷（重疊修復複驗時新發現，低嚴重度）：結案檔案室網格的窄縮圖卡（桌機 1280 寬四欄、卡面約 212px 寬）在「標題斷 2 行 + teaser 斷 2 行」同時成立時，前一筆修復導入的固定 3 行高引言容器（.case-quote-fixed）把後續內容往下推，teaser 溢出卡面下緣被裁切約 19px。放大檢視 modal 與過關畫面的 300px 全寬卡不受影響。
+* 根因：卡面高度隨寬度等比縮小（aspect-ratio 5/7，212px 寬時高僅約 297px），但卡面文字皆為固定字級（不隨卡寬縮放），窄卡下「mascot + 標題 2 行 + 引言固定 3 行 + 統計列 + teaser 2 行」的內容總高度超過卡面可用高度；固定 3 行引言高度不再像 flex-1 那樣可被壓縮吸收，超出部分只能往下溢出。
+* 修法（採測試代理建議的 compact prop 方案，動 2 檔）：
+  1. `src/components/CaseCard.vue`：新增 `compact` prop（預設 false），為 true 時隱藏 teaser（`v-if="showStatsAndTeaser && !compact"`）——縮圖本就是概覽用途，teaser（下一關預告）留給放大檢視與過關畫面即可；統計列與其餘版面不動。
+  2. `src/views/CollectionView.vue`：卡片網格的縮圖傳 `:compact="true"`；放大檢視 modal 維持預設（完整內容含 teaser），過關畫面（StageView）未動、亦為完整卡。
+* 測試結果：`npm run build` 通過（precache 16 entries / 512.26 KiB）；`npm test` 5 檔 55 例全綠；puppeteer headless（桌機 1280x900，腳本 `compact_check.mjs` 存 scratchpad 未進 repo）10 項檢查全數通過——種入 stage 11 結案卡（標題實測斷 2 行、下一關存在故 teaser 為長文）重現原缺陷情境：網格縮圖卡實測寬 212px、teaser 不渲染、統計列保留、全部內容最低點（454.8px）不越過卡面下緣（470.8px）；放大檢視 modal 卡實測寬 300px、teaser 正常顯示且內容正確（含下一關標題）、內容最低點（618.0px）不越過卡面下緣（634.0px），確認未受 compact 影響。截圖（scratchpad `shot6_compact_grid.png`／`shot7_modal_full.png`）肉眼複核皆無裁切。另重跑前一筆修復的 `overlap_check.mjs`（7 項）與 Sprint 6 完整自測（24 項）全綠、無回歸。測後 preview server 與 headless chromium 皆已收掉、port 4177 釋放。
+* 已知限制：縮圖卡不顯示 teaser 屬刻意取捨（資訊密度換版面安全），玩家點開放大檢視即可看到完整卡面；若未來想在縮圖也保留 teaser，可改走「縮圖模式 teaser 單行裁切」方案，但需一併驗證更窄的中間斷點（md 三欄）不溢出。
+* 下一步：建議 test-e2e 以其窄卡重現腳本複驗；其餘收尾事項（Lighthouse、實機驗收、git 提交）依最終驗收紀錄規劃進行，不變。

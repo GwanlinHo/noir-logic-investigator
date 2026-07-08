@@ -15,6 +15,10 @@ const props = defineProps({
   // 收藏冊放大檢視時直接顯示正面、不跑翻牌動效（已經翻過一次了）；
   // 過關發卡流程維持預設 false，才會有翻牌動效。
   startFlipped: { type: Boolean, default: false },
+  // 縮圖模式（結案檔案室網格用）：隱藏下一關 teaser。窄縮圖卡（桌機四欄約 212px 寬）
+  // 在標題與 teaser 皆斷 2 行時，固定 3 行高引言容器會把 teaser 推出卡面下緣被裁切；
+  // 縮圖本就是概覽用途，teaser 留給放大檢視與過關畫面（300px 全寬卡）即可。
+  compact: { type: Boolean, default: false },
 })
 
 const catalog = useCatalogStore()
@@ -198,7 +202,7 @@ const showStatsAndTeaser = computed(() => props.card.type !== 'milestone' && sta
             <span>提示 {{ card.stats?.hints_used ?? 0 }} 次</span>
           </div>
           <p
-            v-if="showStatsAndTeaser"
+            v-if="showStatsAndTeaser && !compact"
             class="font-interface text-[11px] italic opacity-75 line-clamp-2 shrink-0"
           >
             {{ teaserText }}
