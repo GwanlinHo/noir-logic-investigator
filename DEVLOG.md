@@ -44,3 +44,10 @@
 * 下一步：主控可視為 Sprint 1 骨架與 PWA 管線驗證通過，Sprint 2 交 dev-core (opus) 建立 solver / generate / validate-stages 工具鏈與初版題庫時，建議一併補上 `npm run test`（vitest）單元測試；未來新增互動流程（點擊「開始調查」後的畫面切換）後，應擴充本 e2e 腳本涵蓋該流程。
 
 （主控補記：test-e2e 提到的兩點文件落差——主角 SVG 與 manifest lang——確為主控在 dev-scaffold 回報後、commit 7a094e7 中完成的整合，時間軸無異常。）
+
+---
+
+## 2026-07-08 Sprint 1 角色修訂 / 主控 (fable)
+
+* 完成：依使用者回饋將主角改為瘦身版（窄版風衣、手臂 24 改 19、臉水平縮 0.93）並新增短披肩（Inverness 風、同布料、前襟金釦）。四種姿勢（主視覺、指向講解、歪頭困惑、舉帽歡呼）與 src/components/MascotMain.vue 同步更新，npm run build 通過。角色規格已補記於 GAME_PLAN_V2.md 2.3 節。
+* 下一步：等 dev-core (opus) 完成 Sprint 2 題庫工具鏈後續作 Sprint 3。

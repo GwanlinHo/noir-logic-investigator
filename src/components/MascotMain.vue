@@ -12,21 +12,29 @@
   
     <!-- 身體：霧金風衣 -->
     <g>
-      <path d="M140 332 Q138 294 166 282 L254 282 Q282 294 280 332 L286 408 Q287 420 275 420 L145 420 Q133 420 134 408 Z" fill="#C2A678" stroke="#8F7A55" stroke-width="3"/>
+      <path d="M152 336 Q150 300 174 288 L246 288 Q270 300 268 336 L272 408 Q273 420 262 420 L158 420 Q147 420 148 408 Z" fill="#C2A678" stroke="#8F7A55" stroke-width="3"/>
       <path d="M210 284 L210 418" stroke="#8F7A55" stroke-width="3"/>
-      <circle cx="194" cy="318" r="4" fill="#5C4F38"/>
-      <circle cx="194" cy="342" r="4" fill="#5C4F38"/>
-      <rect x="138" y="356" width="144" height="15" rx="6" fill="#2D3633"/>
-      <rect x="197" y="353" width="26" height="21" rx="4" fill="#E6DFD3" stroke="#2D3633" stroke-width="3"/>
-      <path d="M178 284 L210 300 L182 308 Z" fill="#A98F63"/>
-      <path d="M242 284 L210 300 L238 308 Z" fill="#A98F63"/>
-      <ellipse cx="174" cy="428" rx="23" ry="11" fill="#2D3633"/>
-      <ellipse cx="246" cy="428" rx="23" ry="11" fill="#2D3633"/>
+      <circle cx="196" cy="318" r="4" fill="#5C4F38"/>
+      <circle cx="196" cy="342" r="4" fill="#5C4F38"/>
+      <rect x="152" y="356" width="116" height="15" rx="6" fill="#2D3633"/>
+      <rect x="199" y="353" width="22" height="21" rx="4" fill="#E6DFD3" stroke="#2D3633" stroke-width="3"/>
+      <path d="M184 290 L210 302 L186 310 Z" fill="#A98F63"/>
+      <path d="M236 290 L210 302 L234 310 Z" fill="#A98F63"/>
+      <ellipse cx="180" cy="428" rx="20" ry="11" fill="#2D3633"/>
+      <ellipse cx="240" cy="428" rx="20" ry="11" fill="#2D3633"/>
     </g>
+
+  <!-- 短披肩（與風衣同布料、前襟金釦） -->
+  <g>
+    <path d="M154 302 Q156 286 176 282 L244 282 Q264 286 266 302 Q268 320 254 330 Q232 340 210 340 Q188 340 166 330 Q152 320 154 302 Z" fill="#B49766" stroke="#8F7A55" stroke-width="3"/>
+    <path d="M176 284 Q210 300 244 284" fill="none" stroke="#8F7A55" stroke-width="2.5" opacity="0.6"/>
+    <circle cx="210" cy="298" r="4.5" fill="#5C4F38"/>
+  </g>
+
   
     <!-- 手臂袖子（風衣色，伸向鏡柄） -->
-    <path d="M156 300 Q128 328 152 352 Q168 364 194 350" fill="none" stroke="#C2A678" stroke-width="24" stroke-linecap="round"/>
-    <path d="M262 302 Q258 324 238 338" fill="none" stroke="#C2A678" stroke-width="24" stroke-linecap="round"/>
+    <path d="M160 300 Q128 328 152 352 Q168 364 194 350" fill="none" stroke="#C2A678" stroke-width="19" stroke-linecap="round"/>
+    <path d="M258 302 Q258 324 238 338" fill="none" stroke="#C2A678" stroke-width="19" stroke-linecap="round"/>
   
     <!-- 頭部 -->
     <g>
