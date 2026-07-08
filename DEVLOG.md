@@ -322,3 +322,12 @@
 * 測試結果：`npm run build` 通過（precache 16 entries / 512.26 KiB）；`npm test` 5 檔 55 例全綠；puppeteer headless（桌機 1280x900，腳本 `compact_check.mjs` 存 scratchpad 未進 repo）10 項檢查全數通過——種入 stage 11 結案卡（標題實測斷 2 行、下一關存在故 teaser 為長文）重現原缺陷情境：網格縮圖卡實測寬 212px、teaser 不渲染、統計列保留、全部內容最低點（454.8px）不越過卡面下緣（470.8px）；放大檢視 modal 卡實測寬 300px、teaser 正常顯示且內容正確（含下一關標題）、內容最低點（618.0px）不越過卡面下緣（634.0px），確認未受 compact 影響。截圖（scratchpad `shot6_compact_grid.png`／`shot7_modal_full.png`）肉眼複核皆無裁切。另重跑前一筆修復的 `overlap_check.mjs`（7 項）與 Sprint 6 完整自測（24 項）全綠、無回歸。測後 preview server 與 headless chromium 皆已收掉、port 4177 釋放。
 * 已知限制：縮圖卡不顯示 teaser 屬刻意取捨（資訊密度換版面安全），玩家點開放大檢視即可看到完整卡面；若未來想在縮圖也保留 teaser，可改走「縮圖模式 teaser 單行裁切」方案，但需一併驗證更窄的中間斷點（md 三欄）不溢出。
 * 下一步：建議 test-e2e 以其窄卡重現腳本複驗；其餘收尾事項（Lighthouse、實機驗收、git 提交）依最終驗收紀錄規劃進行，不變。
+
+---
+
+## 2026-07-08 正式上線 / 主控 (fable)
+
+* repo：GwanlinHo/noir-logic-investigator（公開），Pages 以 Actions workflow 部署。
+* CI 首跑成功（測試 -> 題庫驗證 -> build -> deploy）。上線後驗證：六項資源 200、手機尺寸實際渲染截圖確認命名卡片與主角正常。
+* 未竟：完整上線後 E2E 因 API 額度上限（15:00 重置）未跑完，已改由主控輕量驗證 + 使用者手機實測接手；額度重置後可補跑 tests/e2e/final-acceptance.mjs 指向正式網址。
+* 已知延後項目：進度代碼匯出/匯入、Lighthouse 稽核、hard 難度「必須需假設法」的產生器篩選開關。
