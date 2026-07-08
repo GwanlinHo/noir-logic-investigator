@@ -331,3 +331,19 @@
 * CI 首跑成功（測試 -> 題庫驗證 -> build -> deploy）。上線後驗證：六項資源 200、手機尺寸實際渲染截圖確認命名卡片與主角正常。
 * 未竟：完整上線後 E2E 因 API 額度上限（15:00 重置）未跑完，已改由主控輕量驗證 + 使用者手機實測接手；額度重置後可補跑 tests/e2e/final-acceptance.mjs 指向正式網址。
 * 已知延後項目：進度代碼匯出/匯入、Lighthouse 稽核、hard 難度「必須需假設法」的產生器篩選開關。
+
+---
+
+## 2026-07-08 上線後驗證 / test-e2e (sonnet)
+
+* 任務範圍：補跑先前因 API 額度中斷的上線後完整驗證，目標為正式 HTTPS 環境 https://gwanlinho.github.io/noir-logic-investigator/。遵守鐵律：未修改任何產品碼、未執行 git；驗證腳本存 scratchpad（`e2e-final/live-verify.mjs`），未進 repo；全程單一瀏覽器實例（puppeteer-core + 系統 chromium、DISPLAY=:0、手機視口 390x844 為主），驗畢已 `browser.close()`，確認無殘留 chromium/vite 程序、使用者桌面既有常駐 chromium 未受影響。開跑前先清點環境，確認先前中斷未留下半成品程序或佔用埠。
+* 驗證結果（7 項全過，判定 **PASS**）：
+  - [O] 1 首頁正常渲染：title「世紀末邏輯偵探」、主角 SVG 192x210px、「開始調查」按鈕皆存在。
+  - [O] 2 Service Worker：正式網址上註冊成功，state=activated、scope=`https://gwanlinho.github.io/noir-logic-investigator/`（與 Pages 子路徑一致）。
+  - [O] 3 manifest：name「世紀末邏輯偵探」、display standalone、lang zh-Hant，兩枚 icons（pwa-192x192.png / pwa-512x512.png）皆 HTTP 200。
+  - [O] 4 完整流程（全程用線上部署的題庫 JSON 解 answers_b64 取正解，驗的是實際上線版本）：命名「小環」存檔生效 -> 教學關七步驟走完、`tutorial_done=true` -> easy #11 鋪正解過關，翻牌動效正常（初始卡背、600ms 自動翻正、結案卡內容正確）-> 結案檔案室縮圖卡 compact 模式生效（縮圖含統計列但無 teaser，dev-ui 前一筆修復於正式站確認生效）、點擊放大檢視 teaser 完整顯示且不溢出卡面。
+  - [O] 5 正式環境離線（CDP `setOfflineMode`）：precache 14 entries 完成後斷網重整，App 正常載入非瀏覽器離線頁；切換到本瀏覽階段從未載入過的 medium 難度，關卡清單與 #41 關卡內容（矩陣格）皆正常顯示——正式 HTTPS 環境下全題庫 precache 策略確認生效；驗畢恢復連線。
+  - [O] 6 console error / pageerror：全程收集 0 筆（含離線期間也是 0 筆，因 SW 全數由快取伺服；無任何第三方或 SW 更新雜訊需要排除，逐筆清單為空）。
+  - [O] 7 桌機 1280x800 首頁截圖：scratchpad `e2e-final/live-home.png`，肉眼複核標題、主角、命名後問候文案、按鈕排版皆正常。
+* 結論：正式站上線後驗證 **PASS（7/7）**。PWA 三要件（SW scope、manifest、離線可玩）於真實 HTTPS 環境全數確認，compact 縮圖卡修復在線上版本生效。無新缺陷。
+* 下一步：使用者手機實機驗收（加入主畫面、飛航模式）與 Lighthouse 稽核仍為已知延後項目；本輪無需開發側跟進事項。
